@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link th:href="@{/css/home-page.css}" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Welcome back!</h1>
+        <p class="daily-goal">You have met your daily goal!</p>
+        <div class="profile-wrapper">
+            <a href="/profile" class="btn profile-btn">Go to Profile</a>
+        </div>
+    </header>
+
+    <section class="reflection-section">
+        <button id="openModalBtn" class="btn add-reflection-btn">Add New Weekly Reflection</button>
+
+        <div class="reflection-cards">
+            <div class="card">
+                <h4>Week 1</h4>
+                <p>Reflection content should appear here..</p>
+            </div>
+            <div class="card">
+                <h4>Week 2</h4>
+                <p>Reflection content should appear here..</p>
+            </div>
+            <div class="card">
+                <h4>Week 3</h4>
+                <p>Reflection content should appear here..</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div id="reflectionModal" class="modal">
+    <div class="modal-content animate">
+        <span id="closeModalBtn" class="close">&times;</span>
+
+        <h3>Weekly Reflection</h3>
+        <textarea id="reflectionText" rows="6" placeholder="What can you reflect on this week?"></textarea>
+        <br><br>
+        <button id="saveReflectionBtn" class="btn save-btn">Save Reflection</button>
+    </div>
+</div>
+
+<script th:src="@{/js/home-page.js}"></script>
+</body>
+</html>
