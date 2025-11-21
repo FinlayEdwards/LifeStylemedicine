@@ -23,6 +23,7 @@ public class task {
     private Frequency frequency;
 
     private Boolean reminder;
+    private Boolean completed = false;
     private LocalDate createdOn;
 
     public task() {}
@@ -62,6 +63,8 @@ public class task {
     public void setReminder(Boolean reminder) {
         this.reminder = reminder;
     }
+    public Boolean getCompleted() {return completed;}
+    public void setCompleted(Boolean completed) {this.completed = completed;}
     public LocalDate getCreatedOn() {
         return createdOn;
     }

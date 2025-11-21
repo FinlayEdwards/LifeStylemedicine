@@ -2,6 +2,8 @@ package uk.ac.cf.cm6213.team12project.personalTask;
 
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class taskService {
 
@@ -13,8 +15,10 @@ public class taskService {
     public task addTask(task task) {
         return taskRepository.save(task);
     }
-
-    public void deleteTask(Long taskId) {
+    public List<task> getTasksByUserId(Integer userId) {
+        return taskRepository.findAllByUserId(userId);
+    }
+    public void removeTask(Long taskId) {
         taskRepository.deleteById(taskId);
     }
 }
