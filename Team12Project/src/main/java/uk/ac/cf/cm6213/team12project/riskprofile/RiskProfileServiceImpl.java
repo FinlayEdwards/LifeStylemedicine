@@ -8,8 +8,21 @@ public class RiskProfileServiceImpl implements RiskProfileService {
     @Override
     public RiskProfile getProfile() {
         return new RiskProfile(
-                "Spencer",
-                "Healthy"
+                "Spencer Snowden",
+                "Healthy",
+                "2",
+                "3 times a week",
+                "5 days a week",
+                "No",
+                "7 hours",
+                "Yes",
+                "Sometimes",
+                "Yes – meditation",
+                "No",
+                "3",
+                "Yes and No",
+                "9"
         );
     }
 }
+
