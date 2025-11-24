@@ -2,7 +2,8 @@ package uk.ac.cf.cm6213.team12project.reflection.controller;
 
 import uk.ac.cf.cm6213.team12project.reflection.service.ReflectionInst;
 import uk.ac.cf.cm6213.team12project.reflection.service.ReflectionService;
-import uk.ac.cf.cm6213.team12project.reflection.temp.Goal;
+import uk.ac.cf.cm6213.team12project.personalTask.taskRepository;
+import uk.ac.cf.cm6213.team12project.personalTask.task;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -16,30 +17,33 @@ import java.util.List;
 public class HomeController {
 
     private final ReflectionService reflectionService;
+    private final taskRepository taskRepository;
 
-    public HomeController(ReflectionService reflectionService) {
+    public HomeController(ReflectionService reflectionService, taskRepository taskRepository) {
         this.reflectionService = reflectionService;
+        this.taskRepository = taskRepository;
     }
 
     @GetMapping("/")
     public String home(Model model) {
 
-        List<Goal> sampleGoals = List.of(
-                new Goal(1L, "Walk 10,000 Steps Daily",
-                        "Reach 10,000 steps every day this week.",
-                        LocalDate.now().minusDays(2),
-                        LocalDate.now().plusDays(5)),
-                new Goal(2L, "Drink 2 Litres of Water",
-                        "Stay hydrated by drinking enough water.",
-                        LocalDate.now().minusDays(1),
-                        LocalDate.now().plusDays(6)),
-                new Goal(3L, "Eat Fruit and Veg",
-                        "Eat your five a day",
-                        LocalDate.now(),
-                        LocalDate.now().plusDays(7))
-        );
+        int hardCodedUserId = 1;
 
-        model.addAttribute("goals", sampleGoals);
+        // Load all goals for user 1
+        List<task> userTasks = taskRepository.findAllByUserId(hardCodedUserId);
+
+        List<GoalDTO> goals = userTasks.stream()
+                .map(t -> new GoalDTO(
+                        t.getTaskId(),
+                        t.getGoal(),
+                        "Confidence: " + t.getConfidence(),
+                        t.getCreatedOn(),
+                        t.getCreatedOn().plusDays(7)
+                ))
+                .toList();
+
+        model.addAttribute("goals", goals);
+
         return "home-page";
     }
 
@@ -55,6 +59,14 @@ public class HomeController {
 
         return ResponseEntity.ok("Reflection saved successfully!");
     }
+
+    public record GoalDTO(
+            Long id,
+            String title,
+            String description,
+            LocalDate startDate,
+            LocalDate dueDate
+    ) {}
 
     public record ReflectionRequest(Long userId, int weekNumber, String content) {}
 }
