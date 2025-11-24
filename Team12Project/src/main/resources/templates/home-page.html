@@ -17,31 +17,43 @@
     </header>
 
     <section class="reflection-section">
-        <button id="openModalBtn" class="btn add-reflection-btn">Add New Weekly Reflection</button>
-
+        <h2>This Week's Goals</h2>
         <div class="reflection-cards">
-            <div class="card">
-                <h4>Week 1</h4>
-                <p>Reflection content should appear here..</p>
-            </div>
-            <div class="card">
-                <h4>Week 2</h4>
-                <p>Reflection content should appear here..</p>
-            </div>
-            <div class="card">
-                <h4>Week 3</h4>
-                <p>Reflection content should appear here..</p>
+            <div class="card"
+                 th:each="goal : ${goals}"
+                 th:data-goal-id="${goal.id}"
+                 th:data-goal-title="${goal.title}"
+                 th:data-goal-desc="${goal.description}"
+                 th:data-start-date="${goal.startDate}"
+                 th:data-due-date="${goal.dueDate}">
+                <h4 th:text="${goal.title}">Goal Title</h4>
+                <p th:text="${goal.description}">Goal description</p>
+                <p class="goal-dates">
+                    Set: <span th:text="${goal.startDate}"></span> |
+                    Due: <span th:text="${goal.dueDate}"></span>
+                </p>
             </div>
         </div>
     </section>
 </div>
 
+<div id="goalModal" class="modal">
+    <div class="modal-content animate">
+        <span id="closeGoalModal" class="close">&times;</span>
+        <h3 id="goalTitle">Goal Title</h3>
+        <p id="goalDescription">Goal description...</p>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:15px;">
+            <input type="checkbox" id="goalCompleteCheckbox">
+            Mark as complete
+        </label>
+    </div>
+</div>
+
 <div id="reflectionModal" class="modal">
     <div class="modal-content animate">
-        <span id="closeModalBtn" class="close">&times;</span>
-
+        <span id="closeReflectionModal" class="close">&times;</span>
         <h3>Weekly Reflection</h3>
-        <textarea id="reflectionText" rows="6" placeholder="What can you reflect on this week?"></textarea>
+        <textarea id="reflectionText" rows="6" placeholder="Write your reflection..."></textarea>
         <br><br>
         <button id="saveReflectionBtn" class="btn save-btn">Save Reflection</button>
     </div>
