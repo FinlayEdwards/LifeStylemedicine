@@ -21,7 +21,8 @@ public class RiskProfileServiceImpl implements RiskProfileService {
                 "No",
                 "3",
                 "Yes and No",
-                "9"
+                "9",
+                "Improve sleep to 8 hours per night"
         );
     }
 }

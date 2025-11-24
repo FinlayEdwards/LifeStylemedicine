@@ -33,3 +33,22 @@ body {
 .responses-box p {
     margin: 6px 0;
 }
+
+.goal-box {
+    border: 1px solid #000;
+    background-color: #e0e0e0;   /* slightly lighter than the grey box */
+    padding: 15px;
+    margin-top: 20px;
+    margin-bottom:  20px;
+}
+
+.goal-box h2 {
+    margin: 0 0 10px 0;
+    font-size: 20px;
+}
+
+.goal-box p {
+    margin: 4px 0;
+    font-size: 16px;
+    font-weight: 500;
+}
