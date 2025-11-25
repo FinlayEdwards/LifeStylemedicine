@@ -3,7 +3,9 @@ package uk.ac.cf.cm6213.team12project.riskprofile;
 public class RiskProfile {
 
     private String name;
-    private String bio;
+    private String address;
+    private String email;
+    private String phone;
 
     private String fruitVegServings;
     private String processedFoodsFrequency;
@@ -21,7 +23,9 @@ public class RiskProfile {
     private String goal;
 
     public RiskProfile(String name,
-                       String bio,
+                       String address,
+                       String email,
+                       String phone,
                        String fruitVegServings,
                        String processedFoodsFrequency,
                        String exerciseFrequency,
@@ -36,7 +40,10 @@ public class RiskProfile {
                        String lifestyleConfidence,
                        String goal) {
         this.name = name;
-        this.bio = bio;
+        this.address = address;
+        this.email = email;
+        this.phone = phone;
+
         this.fruitVegServings = fruitVegServings;
         this.processedFoodsFrequency = processedFoodsFrequency;
         this.exerciseFrequency = exerciseFrequency;
@@ -56,8 +63,16 @@ public class RiskProfile {
         return name;
     }
 
-    public String getBio() {
-        return bio;
+    public String getAddress() {
+        return address;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPhone() {
+        return phone;
     }
 
     public String getFruitVegServings() {
