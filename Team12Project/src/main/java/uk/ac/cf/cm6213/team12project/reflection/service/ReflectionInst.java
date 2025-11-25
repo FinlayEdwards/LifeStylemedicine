@@ -15,7 +15,7 @@ public class ReflectionInst {
     private Long userId;
 
     @Column(nullable = false)
-    private int weekNumber;
+    private Long taskId;
 
     private LocalDate dateWritten;
 
@@ -24,9 +24,9 @@ public class ReflectionInst {
 
     public ReflectionInst() {}
 
-    public ReflectionInst(Long userId, int weekNumber, String content) {
+    public ReflectionInst(Long userId, Long taskId, String content) {
         this.userId = userId;
-        this.weekNumber = weekNumber;
+        this.taskId = taskId;
         this.content = content;
     }
 
@@ -34,18 +34,12 @@ public class ReflectionInst {
     public void onCreate() {
         this.dateWritten = LocalDate.now();
     }
-
     public Long getId() { return id; }
-
     public Long getUserId() { return userId; }
-    public void setUserId(Long userId) { this.userId = userId; }
-
-    public int getWeekNumber() { return weekNumber; }
-    public void setWeekNumber(int weekNumber) { this.weekNumber = weekNumber; }
-
+    public Long getTaskId() { return taskId; }
     public LocalDate getDateWritten() { return dateWritten; }
-    public void setDateWritten(LocalDate dateWritten) { this.dateWritten = dateWritten; }
-
     public String getContent() { return content; }
+    public void setUserId(Long userId) { this.userId = userId; }
+    public void setTaskId(Long taskId) { this.taskId = taskId; }
     public void setContent(String content) { this.content = content; }
 }
