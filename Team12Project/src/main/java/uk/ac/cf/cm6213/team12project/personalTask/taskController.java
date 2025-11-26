@@ -10,7 +10,12 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import uk.ac.cf.cm6213.team12project.LoginAndRegistration.UserEntity;
+import uk.ac.cf.cm6213.team12project.LoginAndRegistration.UserRepository;
+import uk.ac.cf.cm6213.team12project.LoginAndRegistration.UserService;
 import uk.ac.cf.cm6213.team12project.emailReminder.emailService;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 
 import java.time.LocalDate;
 
@@ -21,21 +26,35 @@ public class taskController {
     private emailService emailService;
 
     private final taskService taskService;
+    @Autowired
+    private UserRepository userRepository;
+    @Autowired
+    private UserService userService;
+
     public taskController(taskService taskService) {
         this.taskService = taskService;
     }
 
     @GetMapping("/createTaskForm")
     public String createTaskForm(Model model) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String username = auth.getName();
+
+        UserEntity user = userService.findByUsername(username);
+
         task newTask = new task();
         newTask.setFrequency(Frequency.Daily);
         model.addAttribute("task", newTask);
-        model.addAttribute("tasks", taskService.getTasksByUserId(1));
+        model.addAttribute("tasks", taskService.getTasksByUserId(user.getId()));
         return "personal-task";
     }
 
     @PostMapping("/addTask")
     public String addTask(@Valid @ModelAttribute("task") task task, BindingResult result, RedirectAttributes redirectAttributes) {
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String username = auth.getName();
+        UserEntity user = userService.findByUsername(username);
 
         try{
             if (result.hasErrors()) {
@@ -43,12 +62,12 @@ public class taskController {
                 return "redirect:/createTaskForm";
             }
 
-            task.setUserId(1);
+            task.setUserId(user.getId());
             task.setCreatedOn(LocalDate.now());
             task.setCompleted(false);
             taskService.addTask(task);
 
-            String toEmail = "BhattU1@cardiff.ac.uk";
+            String toEmail = user.getEmail();
             String subject = "Task Reminder";
             String message = String.format("Thank you for registering new task and subscribing for email reminders. " +
                     "You will receive %s reminders to ensure you complete your task:\n\n \"%s\".\n\n Best of luck!",

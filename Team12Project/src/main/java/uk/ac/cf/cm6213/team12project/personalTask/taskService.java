@@ -15,7 +15,7 @@ public class taskService {
     public task addTask(task task) {
         return taskRepository.save(task);
     }
-    public List<task> getTasksByUserId(Integer userId) {
+    public List<task> getTasksByUserId(Long userId) {
         return taskRepository.findAllByUserId(userId);
     }
     public void removeTask(Long taskId) {

@@ -30,19 +30,19 @@ public class HomeController {
         int hardCodedUserId = 1;
 
         // Load all goals for user 1
-        List<task> userTasks = taskRepository.findAllByUserId(hardCodedUserId);
+//        List<task> userTasks = taskRepository.findAllByUserId(hardCodedUserId);
 
-        List<GoalDTO> goals = userTasks.stream()
-                .map(t -> new GoalDTO(
-                        t.getTaskId(),
-                        t.getGoal(),
-                        "Confidence: " + t.getConfidence(),
-                        t.getCreatedOn(),
-                        t.getCreatedOn().plusDays(7)
-                ))
-                .toList();
+//        List<GoalDTO> goals = userTasks.stream()
+//                .map(t -> new GoalDTO(
+//                        t.getTaskId(),
+//                        t.getGoal(),
+//                        "Confidence: " + t.getConfidence(),
+//                        t.getCreatedOn(),
+//                        t.getCreatedOn().plusDays(7)
+//                ))
+//                .toList();
 
-        model.addAttribute("goals", goals);
+//        model.addAttribute("goals", goals);
 
         return "home-page";
     }

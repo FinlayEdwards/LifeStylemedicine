@@ -3,30 +3,50 @@ package uk.ac.cf.cm6213.team12project.Security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.web.SecurityFilterChain;
+import uk.ac.cf.cm6213.team12project.LoginAndRegistration.UserService;
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
+
+    private UserService userService;
+
+    public SecurityConfig(UserService userService) {
+        this.userService = userService;
+    }
+
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
-                    .requestMatchers("/home", "/login", "/register", "/css/**", "/js/**").permitAll()
+                    .requestMatchers("/login", "/register", "/styles/css/**", "/styles/js/**").permitAll()
                     .anyRequest().authenticated()
             )
                 .formLogin(formLogin -> formLogin
                         .loginPage("/login")
-                        .defaultSuccessUrl("/home")
+                        .defaultSuccessUrl("/")
                         .loginProcessingUrl("/login")
                         .failureUrl("/login?error=true")
                         .permitAll()
-                ).logout(logout -> logout.logoutUrl("/logout").permitAll());
-
+                ).logout(logout -> logout.logoutUrl("/logout").permitAll()
+                );
         return http.build();
 
     }
+
+//    @Bean
+//    public AuthenticationManager authenticationManager(HttpSecurity http) throws Exception {
+//        return http.getSharedObject(AuthenticationManagerBuilder.class)
+//                .userDetailsService(userService)
+//                .build();
+//    }
+
 }
