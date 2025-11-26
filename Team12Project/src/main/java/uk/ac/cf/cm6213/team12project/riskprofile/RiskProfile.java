@@ -18,6 +18,7 @@ public class RiskProfile {
     private String smokingStatus;
     private String alcoholUnitsPerWeek;
     private String feelSupported;
+    private String feelLonely;
     private String lifestyleConfidence;
 
     private String goal;
@@ -37,6 +38,7 @@ public class RiskProfile {
                        String smokingStatus,
                        String alcoholUnitsPerWeek,
                        String feelSupported,
+                       String feelLonely,
                        String lifestyleConfidence,
                        String goal) {
         this.name = name;
@@ -55,6 +57,7 @@ public class RiskProfile {
         this.smokingStatus = smokingStatus;
         this.alcoholUnitsPerWeek = alcoholUnitsPerWeek;
         this.feelSupported = feelSupported;
+        this.feelLonely = feelLonely;
         this.lifestyleConfidence = lifestyleConfidence;
         this.goal = goal;
     }
@@ -117,6 +120,10 @@ public class RiskProfile {
 
     public String getFeelSupported() {
         return feelSupported;
+    }
+
+    public String getFeelLonely() {
+        return feelLonely;
     }
 
     public String getLifestyleConfidence() {
