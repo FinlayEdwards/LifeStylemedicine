@@ -62,3 +62,25 @@ body{
 .goal-item p strong{
     color: #333;
 }
+
+.goal-btn{
+    background-color: #fb8c00;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1rem;
+    text-decoration: none;
+    color: white;
+    display: inline-block;
+}
+
+.goal-btn:hover{
+    background-color: #e67c00;
+    transform: translateY(-2px);
+}
+
+.profile-wrapper{
+    margin-top: 30px;
+    text-align: center;
+}
