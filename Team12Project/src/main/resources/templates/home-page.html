@@ -11,29 +11,42 @@
     <header>
         <h1>Welcome back!</h1>
         <p class="daily-goal">You have met your daily goal!</p>
+
         <div class="profile-wrapper">
             <a href="/profile" class="btn profile-btn">Go to Profile</a>
-            <a href="/createTaskForm" class="btn goal-btn">Task Form</a>
+            <a href="/createTaskForm" class="btn goal-btn">Add New Goal</a>
         </div>
     </header>
 
     <section class="reflection-section">
         <h2>This Week's Goals</h2>
+
         <div class="reflection-cards">
+
             <div class="card"
                  th:each="goal : ${goals}"
-                 th:data-goal-id="${goal.id}"
-                 th:data-goal-title="${goal.title}"
-                 th:data-goal-desc="${goal.description}"
-                 th:data-start-date="${goal.startDate}"
-                 th:data-due-date="${goal.dueDate}">
-                <h4 th:text="${goal.title}">Goal Title</h4>
-                <p th:text="${goal.description}">Goal description</p>
+                 th:data-goal-id="${goal.taskId}"
+                 th:data-goal-title="${goal.goal}"
+                 th:data-goal-desc="'Confidence: ' + ${goal.confidence}"
+                 th:data-start-date="${goal.createdOn}"
+                 th:data-due-date="${goal.createdOn.plusDays(7)}">
+
+                <span class="completed-badge completed"
+                      th:if="${goal.completed}"> Completed</span>
+
+                <span class="completed-badge incomplete"
+                      th:if="${!goal.completed}"> Incomplete</span>
+
+                <h4 th:text="${goal.goal}">Goal Title</h4>
+
+                <p th:text="'Confidence Level: ' + ${goal.confidence}"></p>
+
                 <p class="goal-dates">
-                    Set: <span th:text="${goal.startDate}"></span> |
-                    Due: <span th:text="${goal.dueDate}"></span>
+                    <span>Start: </span><span th:text="${goal.createdOn}"></span><br>
+                    <span>Due: </span><span th:text="${goal.createdOn.plusDays(7)}"></span>
                 </p>
             </div>
+
         </div>
     </section>
 </div>
@@ -41,21 +54,28 @@
 <div id="goalModal" class="modal">
     <div class="modal-content animate">
         <span id="closeGoalModal" class="close">&times;</span>
+
         <h3 id="goalTitle">Goal Title</h3>
         <p id="goalDescription">Goal description...</p>
-        <label style="display:flex;align-items:center;gap:8px;margin-top:15px;">
+
+        <label class="check-complete">
             <input type="checkbox" id="goalCompleteCheckbox">
             Mark as complete
         </label>
+
+        <button id="viewReflectionBtn" class="btn view-btn hidden">
+            View Reflection
+        </button>
     </div>
 </div>
 
 <div id="reflectionModal" class="modal">
     <div class="modal-content animate">
         <span id="closeReflectionModal" class="close">&times;</span>
-        <h3>Weekly Reflection</h3>
+
+        <h3>Your Reflection</h3>
         <textarea id="reflectionText" rows="6" placeholder="Write your reflection..."></textarea>
-        <br><br>
+
         <button id="saveReflectionBtn" class="btn save-btn">Save Reflection</button>
     </div>
 </div>
@@ -63,3 +83,4 @@
 <script th:src="@{/styles/js/home-page.js}"></script>
 </body>
 </html>
+
