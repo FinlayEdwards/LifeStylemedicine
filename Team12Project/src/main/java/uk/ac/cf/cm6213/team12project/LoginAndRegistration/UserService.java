@@ -1,6 +1,11 @@
 package uk.ac.cf.cm6213.team12project.LoginAndRegistration;
 
+import jakarta.validation.constraints.NotEmpty;
+
 public interface UserService {
-    UserEntity registerUser(String user, String password, String email);
-    UserEntity loginUser(String username, String password);
+    void registerUser(RegistrationDto registrationDto);
+
+    UserEntity findByEmail(@NotEmpty String email);
+
+    UserEntity findByUsername(@NotEmpty String username);
 }

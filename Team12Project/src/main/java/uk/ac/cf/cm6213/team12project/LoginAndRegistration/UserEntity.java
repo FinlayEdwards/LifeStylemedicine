@@ -1,15 +1,19 @@
 package uk.ac.cf.cm6213.team12project.LoginAndRegistration;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import uk.ac.cf.cm6213.team12project.LoginAndRegistration.Role;
 
-@Data
+import java.util.ArrayList;
+import java.util.List;
+
+@Getter
+@Setter
 @AllArgsConstructor
-@Entity
+@Entity(name = "users")
 public class UserEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,6 +23,15 @@ public class UserEntity {
     private String password;
     private String email;
 
+    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @JoinTable(
+            name = "users_roles",
+            joinColumns = {@JoinColumn(name="user_id", referencedColumnName = "id")},
+            inverseJoinColumns = {@JoinColumn(name= "role_id", referencedColumnName = "id")}
+    )
+
+    private List<Role> roles =  new ArrayList<>();
+
     public UserEntity(){}
 
     public UserEntity(String username, String password, String email){
@@ -26,4 +39,6 @@ public class UserEntity {
         this.password = password;
         this.email = email;
     }
+
+
 }
