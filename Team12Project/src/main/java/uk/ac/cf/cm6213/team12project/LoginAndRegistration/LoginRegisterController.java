@@ -37,7 +37,7 @@ public class LoginRegisterController {
 
         ModelAndView mv2 = new ModelAndView("redirect:/login?success");
 
-        ModelAndView mv3 = new ModelAndView("redirect:/register?fail");
+        ModelAndView mv3 = new ModelAndView("redirect:/register?error");
 
         UserEntity existingUsersEmail = userService.findByEmail(user.getEmail());
         if (existingUsersEmail != null && existingUsersEmail.getEmail() != null && !existingUsersEmail.getEmail().isEmpty()) {
