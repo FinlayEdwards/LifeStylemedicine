@@ -9,6 +9,6 @@ public class PageController {
     @GetMapping("/Questionnaire/questionnaire")
     public String questionnairePage() {
 
-        return "Questionnaire/questionnaire";
+        return "Questionnaire/Questionnaire";
     }
 }
