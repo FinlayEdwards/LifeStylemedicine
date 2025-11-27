@@ -9,7 +9,7 @@ public class ReflectionInst {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long reflectionId;
 
     @Column(nullable = false)
     private Long userId;
@@ -34,7 +34,7 @@ public class ReflectionInst {
     public void onCreate() {
         this.dateWritten = LocalDate.now();
     }
-    public Long getId() { return id; }
+    public Long getId() { return reflectionId; }
     public Long getUserId() { return userId; }
     public Long getTaskId() { return taskId; }
     public LocalDate getDateWritten() { return dateWritten; }
