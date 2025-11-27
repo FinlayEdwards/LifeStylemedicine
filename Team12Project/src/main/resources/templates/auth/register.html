@@ -2,6 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Register</title>
+    <link th:href="@{/styles/css/LoginRegister.css}" rel="stylesheet">
 </head>
 <body>
 <h2>Register</h2>
@@ -19,6 +20,9 @@
 
 </form>
 
+<p class="message" th:if="${param.error}" style="color: #d32f2f; text-align: center;">
+    Username or password already in use.
+</p>
 
 </body>
 </html>

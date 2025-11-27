@@ -1,21 +1,30 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="English">
 <head>
     <title>Login</title>
+    <link th:href="@{/styles/css/LoginRegister.css}" rel="stylesheet">
 </head>
 <body>
-<h2>Login</h2>
-<h3 th:if="${param.success}">You are registered successfully!</h3>
-<form th:action="@{/login}" th:object="${user}" method="post">
-    <label>Username:</label>
-    <input type="text" th:field="*{username}" />
-    <br/>
-    <label>Password:</label>
-    <input type="password" th:field="*{password}" />
-    <br/>
-    <button type="submit">Login</button>
-</form>
-<p th:text="${error}"></p>
-<p th:text="${message}"></p>
+
+<div class="container">
+    <h2>Welcome Back!</h2>
+    <h3 class="success" th:if="${param.success}">You are registered successfully!</h3>
+
+    <form th:action="@{/login}" th:object="${user}" method="post">
+        <label for="username">Username:</label>
+        <input type="text" th:field="*{username}" id="username" />
+
+        <label for="password">Password:</label>
+        <input type="password" th:field="*{password}" id="password" />
+
+        <button type="submit">Login</button>
+    </form>
+
+    <a href="/register" style="text-align: center;">Dont have an account? Click here to register</a>
+    <p class="message" th:if="${param.error}" style="color: #d32f2f; text-align: center;">
+        Invalid username or password. Please try again.
+    </p>
+
+</div>
 </body>
 </html>
