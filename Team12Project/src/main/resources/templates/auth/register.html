@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register</title>
+    <link th:href="@{/styles/css/LoginRegister.css}" rel="stylesheet">
+</head>
+<body>
+<h2>Register</h2>
+<form th:action="@{/register}" th:object="${user}" method="post">
+    <label>Username:</label>
+    <input type="text" th:field="*{username}" />
+    <br/>
+    <label>Email:</label>
+    <input type="text" th:field="*{email}" />
+    <br/>
+    <label>Password:</label>
+    <input type="password" th:field="*{password}" />
+    <br/>
+    <button type="submit">Register</button>
+
+</form>
+
+<p class="message" th:if="${param.error}" style="color: #d32f2f; text-align: center;">
+    Username or password already in use.
+</p>
+
+</body>
+</html>
