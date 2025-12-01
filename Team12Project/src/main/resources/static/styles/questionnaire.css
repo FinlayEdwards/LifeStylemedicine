@@ -68,8 +68,10 @@ input[type="number"] {
     border-radius: 4px;
 }
 button {
-    display: block;
-    width: 100%;
+    display: inline-block;
+    width: auto;
+    margin: 5px;
+    min-width: 120px;
     background-color: #3498db;
     padding: 12px;
     color: white;
@@ -77,9 +79,52 @@ button {
     border-radius: 4px;
     font-size: 16px;
     cursor: pointer;
+}
 
+button.prev {
+    background-color: #f39c12;
+    color: #fff;
+}
+
+button.prev:hover {
+    background-color: #d35400;
 }
 
 button:hover {
     background-color: #2980b9;
+}
+
+.option-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.option-group input[type="radio"] {
+    display: none;
+}
+
+.option-box {
+    padding: 20px;
+    display: block;
+    font-size: 18px;
+    text-align: center;
+    font-weight: 600;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    background-color: #f4f4f4;
+    cursor: pointer;
+    transition:all 0.2s ease;
+}
+
+.option-box:hover {
+    background-color: #e0e0e0;
+    border-radius: 8px;
+}
+
+.option-group input[type="radio"]:checked + .option-box {
+    background-color: #3498db;
+    color: #fff;
+    border-color: #2980b9;
 }

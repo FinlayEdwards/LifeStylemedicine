@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <title>Health Questionnaire</title>
-    <link rel="stylesheet" href="/styles/QuestionnaireStyle.css">
+    <link rel="stylesheet" href="/styles/questionnaire.css">
+    <link rel="stylesheet" href="/styles/navbar.css">
 </head>
 <body>
-
+<div th:replace="fragments/navbar :: navbar"></div>
 <h1>Health Questionnaire</h1>
 
 <div id="progressContainer">
@@ -14,7 +15,6 @@
 </div>
 <div id="progressText"></div>
 <form id="questionnaireForm" action="answers" method="post">
-
     <div class="question active">
     <label for="gender">What is your gender?</label>
     <input type="text" id="gender" name="1" required>
@@ -24,117 +24,135 @@
     <div class="question">
     <label for="age">What is your age?</label>
     <input type="text" id="age" name="2" required>
-    <button type="button" onclick="nextQuestion()">Next</button>
+        <button type="button" onclick="nextQuestion()">Next</button>
+        <button type="button" class="prev" onclick="prevQuestion()">Previous</button>
     </div>
 
     <div class="question">
     <label for="bmi">BMI:</label>
     <input type="text" id="bmi" name="3" required>
-    <button type="button" onclick="nextQuestion()">Next</button>
+        <button type="button" onclick="nextQuestion()">Next</button>
+        <button type="button" class="prev" onclick="prevQuestion()">Previous</button>
     </div>
 
     <div class="question">
     <label for="healthConditions">What are your health conditions</label>
     <input type="text" id="healthConditions" name="4" placeholder="List any relevant conditions" required>
-    <button type="button" onclick="nextQuestion()">Next</button>
+        <button type="button" onclick="nextQuestion()">Next</button>
+        <button type="button" class="prev" onclick="prevQuestion()">Previous</button>
     </div>
 
     <div class="question">
     <label for="nutritionHabits">How many fruit/vegetables do you eat daily?</label>
     <input type="text" id="nutritionHabits" name="5" required>
-    <button type="button" onclick="nextQuestion()">Next</button>
+        <button type="button" onclick="nextQuestion()">Next</button>
+        <button type="button" class="prev" onclick="prevQuestion()">Previous</button>
     </div>
 
     <div class="question">
     <label for="sleepQuality">How many hours of sleep do you get per night?</label>
     <input type="text" id="sleepQuality" name="6" required>
-    <button type="button" onclick="nextQuestion()">Next</button>
-    </div>
-
-    <div class="question">
-    <label for="restedFeeling">Do you feel rested when you wake up?</label>
-    <input type="text" id="restedFeeling" name="7" required>
-    <button type="button" onclick="nextQuestion()">Next</button>
+        <button type="button" onclick="nextQuestion()">Next</button>
+        <button type="button" class="prev" onclick="prevQuestion()">Previous</button>
     </div>
 
     <div class="question">
     <label for="stressLevels">How often do you feel stressed?</label>
-    <input type="text" id="stressLevels" name="8" required>
-    <button type="button" onclick="nextQuestion()">Next</button>
+    <input type="text" id="stressLevels" name="7" required>
+        <button type="button" onclick="nextQuestion()">Next</button>
+        <button type="button" class="prev" onclick="prevQuestion()">Previous</button>
     </div>
 
     <div class="question">
-    <label for="relaxationTechniques">Do you practice relaxation techniques (meditation, breathing, yoga)?</label>
-    <input type="text" id="relaxationTechniques" name="9" required>
-    <button type="button" onclick="nextQuestion()">Next</button>
+    <label>Which level of experience would you say you have when it comes to exercise?</label>
+
+        <div class="option">
+            <input type="radio" id="beginner" name="8" value="Beginner" required>
+            <label for="beginner" class="option-box">Beginner</label>
+        </div>
+
+        <div>
+            <input type="radio" id="intermediate" name="8" value="Intermediate" required>
+            <label for="intermediate" class="option-box">Intermediate</label>
+        </div>
+
+        <div>
+            <input type="radio" id="advanced" name="8" value="Advanced" required>
+            <label for="advanced" class="option-box">Advanced</label>
+        </div>
+
+        <button type="button" onclick="nextQuestion()">Next</button>
+        <button type="button" class="prev" onclick="prevQuestion()">Previous</button>
     </div>
 
     <div class="question">
-    <label for="substanceUse">Do you smoke? if yes, how many cigarettes per day?</label>
-    <input type="text" id="substanceUse" name="10" required>
-    <button type="button" onclick="nextQuestion()">Next</button>
+    <label for="substanceUse">Do you smoke cigarettes?</label>
+    <input type="text" id="substanceUse" name="9" required>
+        <button type="button" onclick="nextQuestion()">Next</button>
+        <button type="button" class="prev" onclick="prevQuestion()">Previous</button>
     </div>
 
     <div class="question">
-    <label for="alcoholIntake">How many units of alcohol do you drink per week?</label>
-    <input type="text" id="alcoholIntake" name="11" required>
-    <button type="button" onclick="nextQuestion()">Next</button>
+    <label for="alcoholIntake">Do you drink alcohol?</label>
+    <input type="text" id="alcoholIntake" name="10" required>
+        <button type="button" onclick="nextQuestion()">Next</button>
+        <button type="button" class="prev" onclick="prevQuestion()">Previous</button>
     </div>
 
     <div class="question">
     <label for="achieve">What do you want to achieve?</label>
-    <input type="text" id="achieve" name="12" required>
-    <button type="button" onclick="nextQuestion()">Next</button>
+    <input type="text" id="achieve" name="11" required>
+        <button type="button" onclick="nextQuestion()">Next</button>
+        <button type="button" class="prev" onclick="prevQuestion()">Previous</button>
     </div>
 
     <div class="question">
     <label for="reason">Why do you want to achieve this?</label>
-    <input type="text" id="reason" name="13" required>
-    <button type="button" onclick="nextQuestion()">Next</button>
-    </div>
-
-    <div class="question">
-    <label for="socialConnection">Do you feel supported by family/friends?</label>
-    <input type="text" id="socialConnection" name="14" required>
-    <button type="button" onclick="nextQuestion()">Next</button>
-    </div>
-
-    <div class="question">
-    <label for="lonelinessFrequency">Do you feel lonely often?</label>
-    <input type="text" id="lonelinessFrequency" name="15" required>
-    <button type="button" onclick="nextQuestion()">Next</button>
+    <input type="text" id="reason" name="12" required>
+        <button type="button" onclick="nextQuestion()">Next</button>
+        <button type="button" class="prev" onclick="prevQuestion()">Previous</button>
     </div>
 
     <div class="question">
     <label for="confidenceLevel">On a scale of 1-10, how confident are you in making lifestyle changes?</label>
-    <input type="number" id="confidenceLevel" name="16" min="1" max="10" required>
-    <button type="button" onclick="nextQuestion()">Next</button>
+    <input type="number" id="confidenceLevel" name="13" min="1" max="10" required>
+        <button type="button" onclick="nextQuestion()">Next</button>
+        <button type="button" class="prev" onclick="prevQuestion()">Previous</button>
     </div>
 
     <div class="question">
     <label for="readinessLevel">On a scale of 1-10, how ready are you to make changes now?</label>
-    <input type="number" id="readinessLevel" name="17" min="1" max="10" required>
+    <input type="number" id="readinessLevel" name="14" min="1" max="10" required>
+        <button type="button" class="prev" onclick="prevQuestion()">Previous</button>
         <button type="submit">Submit Questionnaire</button>
     </div>
 </form>
 
 <script>
+        let current = 0;
+        const questions = document.querySelectorAll(".question");
+        const progressBar = document.getElementById("progressBar");
+        const progressText = document.getElementById("progressText");
 
-    let current = 0;
-    const questions = document.querySelectorAll(".question");
-    const progressBar = document.getElementById("progressBar");
-    const progressText = document.getElementById("progressText");
-
-    function nextQuestion() {
-        questions[current].classList.remove("active");
-        current++;
+        function nextQuestion() {
+            questions[current].classList.remove("active");
+            current++;
 
         if (current < questions.length) {
             questions[current].classList.add("active");
+
+            }
+        updateProgress();
         }
 
-        updateProgress();
-    }
+        function prevQuestion() {
+            if (current > 0) {
+                questions[current].classList.remove("active");
+                current--;
+                questions[current].classList.add("active");
+                updateProgress();
+            }
+        }
 
         function updateProgress() {
             const progress = ((current + 1) / questions.length) * 100;
@@ -144,34 +162,34 @@
 
         updateProgress();
 
-    document.getElementById("questionnaireForm").addEventListener("submit", async function(event) {
-        event.preventDefault();
+        document.getElementById("questionnaireForm").addEventListener("submit", async function (event) {
+            event.preventDefault();
 
-        const formData = new FormData(event.target);
-        const answers = [];
+            const formData = new FormData(event.target);
+            const answers = [];
 
-        for (let [questionId, response] of formData.entries()) {
-            answers.push({ questionId: parseInt(questionId, 10), response: response});
-        }
-
-        try {
-            const res = await fetch("/batch", {
-                method: "POST",
-                headers: {"Content-Type": "application/json"},
-                body: JSON.stringify(answers)
-            });
-
-            if (!res.ok) {
-                const text = await res.text();
-                throw new Error("Server error: " + res.status + " - " + text);
+            for (let [questionId, response] of formData.entries()) {
+                answers.push({questionId: parseInt(questionId, 10), response: response});
             }
 
-            alert("Answers submitted successfully!");
-        }catch (err){
-            console.error(err);
-            alert("Failed to submit answers: " + err.message);
-        }
-    });
+            try {
+                const res = await fetch("/batch", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify(answers)
+                });
+
+                if (!res.ok) {
+                    const text = await res.text();
+                    throw new Error("Server error: " + res.status + " - " + text);
+                }
+
+                alert("Answers submitted successfully!");
+            } catch (err) {
+                console.error(err);
+                alert("Failed to submit answers: " + err.message);
+            }
+        });
 </script>
 </body>
 </html>
