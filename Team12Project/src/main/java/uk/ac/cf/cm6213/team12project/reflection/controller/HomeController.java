@@ -8,12 +8,11 @@ import org.springframework.web.bind.annotation.*;
 
 import uk.ac.cf.cm6213.team12project.LoginAndRegistration.UserEntity;
 import uk.ac.cf.cm6213.team12project.LoginAndRegistration.UserService;
-import uk.ac.cf.cm6213.team12project.personalTask.task;
-import uk.ac.cf.cm6213.team12project.personalTask.taskRepository;
+import uk.ac.cf.cm6213.team12project.taskGeneration.task;
+import uk.ac.cf.cm6213.team12project.taskGeneration.taskRepository;
 import uk.ac.cf.cm6213.team12project.reflection.service.ReflectionInst;
 import uk.ac.cf.cm6213.team12project.reflection.service.ReflectionService;
 
-import java.time.LocalDate;
 import java.util.*;
 
 @Controller
@@ -34,20 +33,20 @@ public class HomeController {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         UserEntity user = userService.findByUsername(auth.getName());
 
-        List<task> allGoals = taskRepo.findAllByUserId(user.getId());
-
-        List<task> dailyGoals =
-                allGoals.stream().filter(t -> t.getFrequency().name().equals("Daily")).toList();
-
-        List<task> weeklyGoals =
-                allGoals.stream().filter(t -> t.getFrequency().name().equals("Weekly") && !t.getCompleted()).toList();
-
-        List<task> completedWeeklyGoals =
-                allGoals.stream().filter(t -> t.getFrequency().name().equals("Weekly") && t.getCompleted()).toList();
-
-        model.addAttribute("dailyGoals", dailyGoals);
-        model.addAttribute("weeklyGoals", weeklyGoals);
-        model.addAttribute("completedWeeklyGoals", completedWeeklyGoals);
+//        List<task> allGoals = taskRepo.findAllByUserId(user.getId());
+//
+//        List<task> dailyGoals =
+//                allGoals.stream().filter(t -> t.getFrequency().name().equals("Daily")).toList();
+//
+//        List<task> weeklyGoals =
+//                allGoals.stream().filter(t -> t.getFrequency().name().equals("Weekly") && !t.getCompleted()).toList();
+//
+//        List<task> completedWeeklyGoals =
+//                allGoals.stream().filter(t -> t.getFrequency().name().equals("Weekly") && t.getCompleted()).toList();
+//
+//        model.addAttribute("dailyGoals", dailyGoals);
+//        model.addAttribute("weeklyGoals", weeklyGoals);
+//        model.addAttribute("completedWeeklyGoals", completedWeeklyGoals);
 
         return "home-page";
     }
@@ -59,13 +58,13 @@ public class HomeController {
 
         Map<String, Object> response = new HashMap<>();
 
-        reflectionService.getReflectionByTask(taskId).ifPresentOrElse(
-                r -> {
-                    response.put("exists", true);
-                    response.put("content", r.getContent());
-                },
-                () -> response.put("exists", false)
-        );
+//        reflectionService.getReflectionByTask(taskId).ifPresentOrElse(
+//                r -> {
+//                    response.put("exists", true);
+//                    response.put("content", r.getContent());
+//                },
+//                () -> response.put("exists", false)
+//        );
 
         return response;
     }
@@ -83,7 +82,7 @@ public class HomeController {
             return response;
         }
 
-        taskObj.setCompleted(true);
+//        taskObj.setCompleted(true);
         taskRepo.save(taskObj);
 
         response.put("success", true);
@@ -103,7 +102,7 @@ public class HomeController {
         );
 
         taskRepo.findById(req.taskId()).ifPresent(task -> {
-            task.setCompleted(true);
+//            task.setCompleted(true);
             taskRepo.save(task);
         });
 

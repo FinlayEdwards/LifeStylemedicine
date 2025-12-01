@@ -7,5 +7,5 @@ import java.util.Optional;
 
 @Repository
 public interface ReflectionRepo extends JpaRepository<ReflectionInst, Long> {
-    Optional<ReflectionInst> findByTaskId(Long taskId);
+//    Optional<ReflectionInst> findByTaskId(Long taskId);
 }

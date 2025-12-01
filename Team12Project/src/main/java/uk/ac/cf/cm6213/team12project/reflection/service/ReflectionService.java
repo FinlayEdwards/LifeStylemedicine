@@ -19,7 +19,7 @@ public class ReflectionService {
         return reflectionRepo.save(reflection);
     }
 
-    public Optional<ReflectionInst> getReflectionByTask(Long taskId) {
-        return reflectionRepo.findByTaskId(taskId);
-    }
+//    public Optional<ReflectionInst> getReflectionByTask(Long taskId) {
+//        return reflectionRepo.findByTaskId(taskId);
+//    }
 }

@@ -1,14 +1,14 @@
-package uk.ac.cf.cm6213.team12project.personalTask;
+package uk.ac.cf.cm6213.team12project.taskGeneration;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
 @Repository
 public interface taskRepository extends JpaRepository<task, Long> {
-    Optional<task> findByTaskId(Long taskId);
-    Optional<task> findByUserId(Long userId);
-    List<task> findAllByUserId(Long userId);
+    List<task> findByUserIdOrderByTaskDateAsc(Long userId);
+    Optional<task> findByUserIdAndTaskDate(Long userId, LocalDate taskDate);
 }
