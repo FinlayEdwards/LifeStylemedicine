@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.genai.Client;
+import com.google.genai.types.GenerateContentConfig;
 import com.google.genai.types.GenerateContentResponse;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
@@ -12,6 +13,7 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class taskGenService {
@@ -26,11 +28,31 @@ public class taskGenService {
         this.taskRepository = taskRepository;
     }
 
+    private String sanitizeJson(String text) {
+        text = text.trim();
+
+        if (text.startsWith("```")) {
+            text = text.replaceAll("```json", "")
+                    .replaceAll("```", "")
+                    .trim();
+        }
+
+        int firstBrace = text.indexOf("{");
+        int lastBrace = text.lastIndexOf("}");
+
+        if (firstBrace != -1 && lastBrace != -1) {
+            return text.substring(firstBrace, lastBrace + 1);
+        }
+
+        return text;
+    }
+
     public List<generatedTask> generateTasks(String prompt) {
 
         GenerateContentResponse response = aiClient.models.generateContent(modelId, prompt, null);
 
         String text = response.text();
+        text = sanitizeJson(text);
 
         try{
             JsonNode root = objectMapper.readTree(text);
@@ -40,8 +62,8 @@ public class taskGenService {
             if(tasksNode != null && tasksNode.isArray()){
                 for (JsonNode taskNode : tasksNode){
                     generatedTask task = new generatedTask();
-                    task.setTitle(taskNode.get("title").asText());
-                    task.setDescription(taskNode.get("description").asText());
+                    task.setTitle(taskNode.get("Title").asText());
+                    task.setDescription(taskNode.get("Description").asText());
                     generatedTasks.add(task);
                 }
             }

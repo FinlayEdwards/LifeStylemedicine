@@ -38,8 +38,9 @@ public class taskController {
     }
 
     @GetMapping("/generateTasks")
-    public void generateTasks() {
+    public String generateTasks() {
         taskGenService.setTasks();
+        return "Questionnaire/Questionnaire";
     }
 
 //    @GetMapping("/createTaskForm")

@@ -3,8 +3,6 @@ package uk.ac.cf.cm6213.team12project.taskGeneration;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import uk.ac.cf.cm6213.team12project.LoginAndRegistration.UserEntity;
-import uk.ac.cf.cm6213.team12project.personalTask.Frequency;
 
 import java.time.LocalDate;
 
