@@ -10,8 +10,9 @@ import uk.ac.cf.cm6213.team12project.LoginAndRegistration.UserEntity;
 import uk.ac.cf.cm6213.team12project.LoginAndRegistration.UserService;
 import uk.ac.cf.cm6213.team12project.goalroadmap.service.ReflectionInst;
 import uk.ac.cf.cm6213.team12project.goalroadmap.service.ReflectionService;
-import uk.ac.cf.cm6213.team12project.goalroadmap.tempTaskInst;
-import uk.ac.cf.cm6213.team12project.goalroadmap.tempTaskService;
+import uk.ac.cf.cm6213.team12project.taskGeneration.task;
+import uk.ac.cf.cm6213.team12project.taskGeneration.taskGenService;
+import uk.ac.cf.cm6213.team12project.taskGeneration.taskStatus;
 
 import java.util.*;
 
@@ -20,12 +21,12 @@ public class RoadmapController {
 
     private final ReflectionService reflectionService;
     private final UserService userService;
-    private final tempTaskService taskService;
+    private final taskGenService taskService;
 
     public RoadmapController(
             ReflectionService reflectionService,
             UserService userService,
-            tempTaskService taskService
+            taskGenService taskService
     ) {
         this.reflectionService = reflectionService;
         this.userService = userService;
@@ -38,9 +39,9 @@ public class RoadmapController {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         UserEntity user = userService.findByUsername(auth.getName());
 
-        List<tempTaskInst> tasks = taskService.getTasksForUser(user.getId());
+        List<task> tasks = taskService.getTasksForUser(user.getId());
 
-        List<List<tempTaskInst>> weeks = new ArrayList<>();
+        List<List<task>> weeks = new ArrayList<>();
         for (int i = 0; i < tasks.size(); i += 7) {
             int end = Math.min(i + 7, tasks.size());
             weeks.add(tasks.subList(i, end));
@@ -96,7 +97,7 @@ public class RoadmapController {
             @PathVariable Long taskId,
             @RequestBody Map<String, String> body
     ) {
-        String status = body.get("status");
+        taskStatus status = taskStatus.Completed;
         taskService.updateTaskStatus(taskId, status);
 
         Map<String, Object> response = new HashMap<>();

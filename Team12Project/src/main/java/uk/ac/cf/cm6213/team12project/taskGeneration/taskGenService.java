@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
@@ -22,6 +23,7 @@ public class taskGenService {
     private static final String modelId = "gemini-2.5-flash";
     private final ObjectMapper objectMapper = new ObjectMapper();
     private final taskRepository taskRepository;
+    private int dateOffset = 0;
 
     public taskGenService(Client aiClient, taskRepository taskRepository) {
         this.aiClient = aiClient;
@@ -122,5 +124,63 @@ public class taskGenService {
             return task;
         }).toList();
         taskRepository.saveAll(tasks);
+    }
+
+    public List<task> getTasksForUser(Long userId) {
+     return taskRepository.findByUserIdOrderByTaskDateAsc(userId);
+    }
+
+    public int getDateOffset() {
+        return dateOffset;
+    }
+
+    public LocalDate getCurrentSimulatedDate() {
+        return LocalDate.now().plusDays(dateOffset);
+    }
+
+    public void nextDay() {
+        dateOffset++;
+        updateExpiredTasks();
+    }
+
+    public void previousDay() {
+        dateOffset--;
+
+    }
+
+    public List<task> getAllTasks() {
+        return taskRepository.findAll()
+                .stream()
+                .sorted(Comparator.comparing(task::getTaskDate))
+                .toList();
+    }
+
+    public void updateTaskStatus(Long taskId, taskStatus status) {
+        task task = taskRepository.findById(taskId).orElseThrow();
+        task.setStatus(status);
+        taskRepository.save(task);
+    }
+
+    public void updateExpiredTasks() {
+        LocalDate today = getCurrentSimulatedDate();
+
+        List<task> tasks = taskRepository.findAll();
+
+        for (task task : tasks) {
+
+            // Skip tasks that are in the future
+            if (task.getTaskDate().isAfter(today)) {
+                continue;
+            }
+
+            // If the day has passed and the task was never completed,
+            // set it to "incomplete"
+            if ((task.getStatus() == taskStatus.Pending) &&
+                    task.getTaskDate().isBefore(today)) {
+
+                task.setStatus(taskStatus.Missed);
+                taskRepository.save(task);
+            }
+        }
     }
 }
