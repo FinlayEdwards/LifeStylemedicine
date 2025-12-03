@@ -1,17 +1,16 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #ffffff;
+    background: #f5f7fb;
     margin: 0;
     padding: 0;
     color: #333;
 }
 
 .container {
-    max-width: 100%;
-    margin: 0;
-    padding: 25px 40px;
-    background: none;
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 40px;
 }
 
 header {
@@ -20,97 +19,106 @@ header {
 }
 
 header h1 {
-    font-size: 2.2rem;
-    margin-bottom: 8px;
-    color: #222;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #003e7e;
 }
 
 .daily-goal {
     font-size: 1rem;
-    color: #555;
+    color: #666;
     font-weight: 600;
-    margin-top: 4px;
 }
 
 .profile-wrapper {
-    margin-top: 24px;
+    margin-top: 20px;
 }
-
 
 .btn {
     padding: 10px 22px;
-    border: 1px solid #888;
-    border-radius: 4px;
+    border-radius: 6px;
     cursor: pointer;
     font-size: 0.95rem;
     text-decoration: none;
     color: #fff;
-    background-color: #777;
+    background-color: #007bff;
     display: inline-block;
-    transition: background 0.2s ease, transform 0.1s ease;
-    margin: 0 4px;
+    border: none;
+    transition: 0.2s ease;
+    margin: 0 6px;
+    font-weight: 500;
 }
 
 .btn:hover {
-    background-color: #555;
-    transform: translateY(-1px);
+    background-color: #005fcc;
+    transform: translateY(-2px);
+}
+
+.small-btn {
+    padding: 7px 16px;
+    background-color: #007bff;
+    border-radius: 5px;
+    font-size: 0.8rem;
+}
+
+.small-btn:hover {
+    background-color: #005fcc;
 }
 
 .roadmap-section {
-    margin-top: 30px;
+    margin-top: 20px;
 }
 
 .roadmap-grid {
     display: flex;
-    justify-content: center;
     flex-direction: column;
-    gap: 6px;
-    width: 100%;
+    gap: 12px;
 }
 
 .roadmap-header-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
     font-weight: 600;
-    color: #444;
+    color: #003e7e;
 }
 
 .roadmap-day {
-    background: #f0f0f0;
-    border-radius: 6px;
+    background: #e7f1ff;
+    border-radius: 8px;
     text-align: center;
-    padding: 10px 0;
+    padding: 12px 0;
+    font-size: 1rem;
+    font-weight: 600;
 }
 
 .roadmap-row {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 12px;
-    align-items: stretch;
-    width: 100%;
-    margin: 0 auto;
 }
 
-
 .roadmap-cell {
-    background: #fafafa;
-    border-radius: 6px;
-    border: 1px solid #e0e0e0;
-    height: 95px;
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    height: 110px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1rem;
-    cursor: pointer;
-    box-sizing: border-box;
-    padding: 6px;
+    padding: 8px;
     text-align: center;
-    transition: background 0.2s ease, transform 0.1s ease;
+    cursor: pointer;
+    transition: 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
 }
 
 .roadmap-cell:hover {
-    background: #f3f3f3;
-    transform: translateY(-1px);
+    transform: translateY(-3px);
+    background: #f7faff;
 }
 
+/* Task text */
 .task-content {
     display: flex;
     flex-direction: column;
@@ -118,53 +126,44 @@ header h1 {
 }
 
 .task-title {
-    font-weight: 500;
-    margin-bottom: 4px;
+    font-weight: 600;
+    color: #003e7e;
+    font-size: 0.95rem;
 }
-
 
 .cell-today {
     background: #d0e7ff !important;
-    border-color: #73a9ff !important;
+    border: 2px solid #73a9ff !important;
+    box-shadow: 0 3px 12px rgba(0, 123, 255, 0.25) !important;
 }
 
 .cell-complete {
     background: #d9f5d9 !important;
     border-color: #8ecf8e !important;
-    font-weight: 600;
-}
-
-.cell-complete .task-status {
-    color: #2e7d32;
+    color: #256d25 !important;
     font-weight: 600;
 }
 
 .cell-past-incomplete {
-    background: #ffd6d6 !important;
-    border-color: #ff9797 !important;
+    background: #ffe1e1 !important;
+    border-color: #ff8b8b !important;
     cursor: not-allowed !important;
+    opacity: 0.8;
 }
 
 .cell-past-incomplete:hover {
-    background: #ffd6d6 !important;
     transform: none !important;
 }
 
 .cell-future {
-    background: #eaeaea !important;
-    border-color: #cfcfcf !important;
+    background: #ececec !important;
+    border-color: #d7d7d7 !important;
     color: #999 !important;
     cursor: not-allowed !important;
 }
 
 .cell-future:hover {
-    background: #eaeaea !important;
     transform: none !important;
-}
-
-
-.hidden {
-    display: none;
 }
 
 .modal {
@@ -172,34 +171,33 @@ header h1 {
     position: fixed;
     z-index: 10;
     padding-top: 120px;
-    top: 0;
     left: 0;
+    top: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0,0,0,0.45);
+    background: rgba(0 0 0 / 45%);
 }
 
 .modal-content {
     background: #ffffff;
     margin: auto;
-    padding: 20px;
+    padding: 25px;
     width: 45%;
-    max-width: 500px;
-    border-radius: 6px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-    position: relative;
-    animation: showModal 0.28s ease;
+    max-width: 550px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    animation: showModal 0.3s ease;
 }
 
 @keyframes showModal {
-    from { transform: translateY(-30px); opacity: 0; }
+    from { transform: translateY(-40px); opacity: 0; }
     to { transform: translateY(0); opacity: 1; }
 }
 
 .close {
     position: absolute;
-    top: 10px;
-    right: 14px;
+    top: 12px;
+    right: 18px;
     font-size: 22px;
     cursor: pointer;
     color: #666;
@@ -209,59 +207,39 @@ header h1 {
     color: #000;
 }
 
-
 textarea {
     width: 100%;
-    padding: 10px;
-    border-radius: 4px;
+    padding: 12px;
+    border-radius: 6px;
     border: 1px solid #c7c7c7;
     resize: vertical;
     font-size: 0.95rem;
     font-family: inherit;
-    box-sizing: border-box;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
-.save-btn {
-    background-color: #555;
-    border-color: #555;
-    width: 100%;
-    margin-top: 4px;
-}
-
-.save-btn:hover {
-    background-color: #333;
-    border-color: #333;
-}
-
-
-.test-controls {
-    margin-top: 10px;
-}
-
-.small-btn {
-    padding: 6px 14px;
-    font-size: 0.85rem;
-    background-color: #666;
-    border-radius: 4px;
-}
-
-.small-btn:hover {
-    background-color: #444;
+.hidden {
+    display: none;
 }
 
 
 @media (max-width: 768px) {
+
     .container {
         padding: 15px;
     }
 
     .modal-content {
-        width: 85%;
+        width: 90%;
     }
 
     .roadmap-row {
-        grid-template-columns: repeat(7, 100px);
+        grid-template-columns: repeat(7, 110px);
+        overflow-x: auto;
+    }
+
+    .roadmap-header-row {
+        grid-template-columns: repeat(7, 110px);
         overflow-x: auto;
     }
 }
