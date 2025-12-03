@@ -22,7 +22,11 @@ public class RoadmapController {
     private final UserService userService;
     private final tempTaskService taskService;
 
-    public RoadmapController(ReflectionService reflectionService, UserService userService, tempTaskService taskService) {
+    public RoadmapController(
+            ReflectionService reflectionService,
+            UserService userService,
+            tempTaskService taskService
+    ) {
         this.reflectionService = reflectionService;
         this.userService = userService;
         this.taskService = taskService;
@@ -34,10 +38,7 @@ public class RoadmapController {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         UserEntity user = userService.findByUsername(auth.getName());
 
-        List<tempTaskInst> tasks = taskService.getAllTasks()
-                .stream()
-                .sorted(Comparator.comparing(tempTaskInst::getTaskDate))
-                .toList();
+        List<tempTaskInst> tasks = taskService.getTasksForUser(user.getId());
 
         List<List<tempTaskInst>> weeks = new ArrayList<>();
         for (int i = 0; i < tasks.size(); i += 7) {
@@ -47,21 +48,23 @@ public class RoadmapController {
 
         model.addAttribute("weeks", weeks);
         model.addAttribute("userId", user.getId());
+        model.addAttribute("todayDate", taskService.getCurrentSimulatedDate());
         model.addAttribute("dateOffset", taskService.getDateOffset());
-        model.addAttribute("todayDate", taskService.getCurrentSimulatedDate()); 
 
         return "goal-roadmap";
     }
 
-    @GetMapping("/api/reflections/task/{goalId}")
+
+    @GetMapping("/api/reflections/task/{taskId}")
     @ResponseBody
-    public Map<String, Object> getReflection(@PathVariable Long goalId) {
+    public Map<String, Object> getReflection(@PathVariable Long taskId) {
+
         Map<String, Object> response = new HashMap<>();
 
-        reflectionService.getReflectionByTask(goalId).ifPresentOrElse(
-                r -> {
+        reflectionService.getReflectionByTask(taskId).ifPresentOrElse(
+                reflection -> {
                     response.put("exists", true);
-                    response.put("content", r.getContent());
+                    response.put("content", reflection.getContent());
                 },
                 () -> response.put("exists", false)
         );
@@ -69,13 +72,14 @@ public class RoadmapController {
         return response;
     }
 
+
     @PostMapping("/api/reflections/save")
     @ResponseBody
     public Map<String, Object> saveReflection(@RequestBody ReflectionRequest req) {
 
         ReflectionInst reflection = reflectionService.saveOrUpdateReflection(
                 req.userId(),
-                req.goalId(),
+                req.taskId(),
                 req.content()
         );
 
@@ -85,9 +89,13 @@ public class RoadmapController {
         return response;
     }
 
+
     @PostMapping("/api/tasks/{taskId}/status")
     @ResponseBody
-    public Map<String, Object> updateTaskStatus(@PathVariable Long taskId, @RequestBody Map<String, String> body) {
+    public Map<String, Object> updateTaskStatus(
+            @PathVariable Long taskId,
+            @RequestBody Map<String, String> body
+    ) {
         String status = body.get("status");
         taskService.updateTaskStatus(taskId, status);
 
@@ -112,5 +120,6 @@ public class RoadmapController {
     }
 
 
-    public record ReflectionRequest(Long userId, Long goalId, String content) {}
+    public record ReflectionRequest(Long userId, Long taskId, String content) {}
+
 }

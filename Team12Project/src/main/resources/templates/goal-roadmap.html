@@ -46,24 +46,27 @@
                      th:data-task-id="${task.taskId}"
                      th:data-task-date="${task.taskDate}"
                      th:data-task-desc="${task.taskDescription}"
+
                      th:classappend="
-        ${task.taskDate.isEqual(todayDate)} ?
-            ' cell-today' :
-        (${task.taskDate.isBefore(todayDate)} ?
-            (${#strings.equalsIgnoreCase(task.status, 'complete')} ?
-                ' cell-complete' :
-                ' cell-past-incomplete'
-            ) :
-            ' cell-future'
-        )
-     ">
+            ${task.taskDate.isEqual(todayDate)} ?
+                ' cell-today' :
+
+            (${task.taskDate.isBefore(todayDate)} ?
+                (
+                    ${#strings.equalsIgnoreCase(task.status, 'complete')} ?
+                        ' cell-complete' :
+                        ' cell-past-incomplete'
+                )
+                :
+                ' cell-future'
+            )
+         ">
 
                     <div class="task-content">
                         <span class="task-title" th:text="${task.taskDescription}"></span>
                     </div>
 
                 </div>
-
             </div>
 
         </div>

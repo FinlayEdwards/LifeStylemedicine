@@ -30,11 +30,18 @@ public class tempTaskService {
 
     public void nextDay() {
         dateOffset++;
+        updateExpiredTasks();
     }
 
     public void previousDay() {
         dateOffset--;
+
     }
+
+    public List<tempTaskInst> getTasksForUser(Long userId) {
+        return repo.findByUserIdOrderByTaskDate(userId);
+    }
+
 
     // ----- Tasks access -----
 
@@ -50,4 +57,28 @@ public class tempTaskService {
         task.setStatus(status);
         repo.save(task);
     }
+
+    public void updateExpiredTasks() {
+        LocalDate today = getCurrentSimulatedDate();
+
+        List<tempTaskInst> tasks = repo.findAll();
+
+        for (tempTaskInst task : tasks) {
+
+            // Skip tasks that are in the future
+            if (task.getTaskDate().isAfter(today)) {
+                continue;
+            }
+
+            // If the day has passed and the task was never completed,
+            // set it to "incomplete"
+            if (task.getStatus().equalsIgnoreCase("pending") &&
+                    task.getTaskDate().isBefore(today)) {
+
+                task.setStatus("incomplete");
+                repo.save(task);
+            }
+        }
+    }
+
 }

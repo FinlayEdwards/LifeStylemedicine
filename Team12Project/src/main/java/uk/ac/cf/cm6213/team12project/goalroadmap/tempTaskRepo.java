@@ -7,5 +7,6 @@ import java.time.LocalDate;
 import java.util.List;
 
 public interface tempTaskRepo extends JpaRepository<tempTaskInst, Long> {
-    List<tempTaskInst> findByTaskDateBetween(LocalDate start, LocalDate end);
+
+    List<tempTaskInst> findByUserIdOrderByTaskDate(Long userId);
 }
