@@ -6,9 +6,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class PageController {
 
-    @GetMapping("/Questionnaire/questionnaire")
+    @GetMapping("/questionnaire")
     public String questionnairePage() {
 
-        return "Questionnaire/Questionnaire";
+        return "Questionnaire";
     }
 }
+

@@ -1,0 +1,130 @@
+#progressContainer {
+    width: 100%;
+    max-width: 600px;
+    height: 30px;
+    background-color: #e0e0e0;
+    border-radius: 15px;
+    overflow: hidden;
+    margin: 20px auto;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background-color: #3498db;
+    transition: width 0.25s ease;
+}
+
+#progressText {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.question {
+    display: none;
+}
+
+.question.active {
+    display: block;
+}
+
+form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+input[type="text"],
+input[type="number"] {
+    width:100%;
+    padding: 8px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+button {
+    display: inline-block;
+    width: auto;
+    margin: 5px;
+    min-width: 120px;
+    background-color: #3498db;
+    padding: 12px;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button.prev {
+    background-color: #f39c12;
+    color: #fff;
+}
+
+button.prev:hover {
+    background-color: #d35400;
+}
+
+button:hover {
+    background-color: #2980b9;
+}
+
+.option-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.option-group input[type="radio"] {
+    display: none;
+}
+
+.option-box {
+    padding: 20px;
+    display: block;
+    font-size: 18px;
+    text-align: center;
+    font-weight: 600;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    background-color: #f4f4f4;
+    cursor: pointer;
+    transition:all 0.2s ease;
+}
+
+.option-box:hover {
+    background-color: #e0e0e0;
+    border-radius: 8px;
+}
+
+.option-group input[type="radio"]:checked + .option-box {
+    background-color: #3498db;
+    color: #fff;
+    border-color: #2980b9;
+}
