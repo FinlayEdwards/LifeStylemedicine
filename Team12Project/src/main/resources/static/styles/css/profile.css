@@ -1,0 +1,54 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.profile-picture {
+    width: 120px;
+    height: 120px;
+    border: 1px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    margin-right: 20px;
+}
+
+.profile-main-title h1 {
+    margin: 0 0 10px 0;
+}
+
+.responses-box {
+    border: 1px solid #000;
+    background-color: #e0e0e0;
+    padding: 15px;
+}
+
+.responses-box p {
+    margin: 6px 0;
+}
+
+.goal-box {
+    border: 1px solid #000;
+    background-color: #e0e0e0;   /* slightly lighter than the grey box */
+    padding: 15px;
+    margin-top: 20px;
+    margin-bottom:  20px;
+}
+
+.goal-box h2 {
+    margin: 0 0 10px 0;
+    font-size: 20px;
+}
+
+.goal-box p {
+    margin: 4px 0;
+    font-size: 16px;
+    font-weight: 500;
+}

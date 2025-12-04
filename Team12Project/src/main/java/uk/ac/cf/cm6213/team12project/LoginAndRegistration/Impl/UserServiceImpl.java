@@ -22,14 +22,14 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void registerUser(RegistrationDto registrationDto) {
+    public UserEntity registerUser(RegistrationDto registrationDto) {
         UserEntity user = new UserEntity();
         user.setUsername(registrationDto.getUsername());
         user.setEmail(registrationDto.getEmail());
         user.setPassword(passwordEncoder.encode(registrationDto.getPassword()));
         Role role  = roleRepository.findByName("USER");
         user.setRoles(Collections.singletonList(role));
-        userRepository.save(user);
+        return userRepository.save(user);
     }
 
     @Override
