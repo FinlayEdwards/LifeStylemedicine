@@ -32,7 +32,7 @@ document.querySelectorAll(".roadmap-cell").forEach(cell => {
         activeCell = cell;
         activeTaskId = cell.dataset.taskId;
 
-        modalGoalDesc.textContent = cell.dataset.taskDesc;
+        modalGoalDesc.textContent = cell.dataset.taskDescription;
 
         reflectionText.classList.add("hidden");
         saveReflectionBtn.classList.add("hidden");
@@ -74,7 +74,7 @@ completeCheckbox.addEventListener("change", async () => {
     if (!activeCell) return;
 
     const isComplete = completeCheckbox.checked;
-    const newStatus = isComplete ? "complete" : "pending";
+    const newStatus = isComplete ? "Completed" : "Pending";
 
     await fetch(`/api/tasks/${activeTaskId}/status`, {
         method: "POST",
@@ -124,7 +124,7 @@ saveReflectionBtn.onclick = async () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
             userId: currentUserId,
-            goalId: activeTaskId,
+            taskId: activeTaskId,
             content
         })
     });
