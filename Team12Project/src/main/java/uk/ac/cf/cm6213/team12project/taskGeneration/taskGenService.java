@@ -8,13 +8,15 @@ import com.google.genai.types.GenerateContentConfig;
 import com.google.genai.types.GenerateContentResponse;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
+import uk.ac.cf.cm6213.team12project.questionnaire.Answer;
+import uk.ac.cf.cm6213.team12project.questionnaire.AnswerRepository;
 
 import java.io.IOException;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.stream.Collectors;
+
+import static java.lang.Double.parseDouble;
 
 @Service
 public class taskGenService {
@@ -23,11 +25,13 @@ public class taskGenService {
     private static final String modelId = "gemini-2.5-flash";
     private final ObjectMapper objectMapper = new ObjectMapper();
     private final taskRepository taskRepository;
+    private final AnswerRepository answerRepository;
     private int dateOffset = 0;
 
-    public taskGenService(Client aiClient, taskRepository taskRepository) {
+    public taskGenService(Client aiClient, taskRepository taskRepository, AnswerRepository answerRepository) {
         this.aiClient = aiClient;
         this.taskRepository = taskRepository;
+        this.answerRepository = answerRepository;
     }
 
     private String sanitizeJson(String text) {
@@ -79,46 +83,67 @@ public class taskGenService {
     }
 
     private String buildPrompt(taskGenInfo userInfo) {
+        StringBuilder prompt = new StringBuilder();
+        prompt.append("You are a clinician who helps people with lifestyle changes and you have experience as a fitness coach. Create a progressive exercise only plan for a patient.\n");
+        prompt.append("Pateint Info:\n");
 
-        String prompt = "You are a clinician who helps people with lifestyle changes and you have experience as a fitness coach. Create a progressive exercise only plan for a patient.\n" +
-                "\n" +
-                "Patient Info:\n" +
-                "Gender = Male\n" +
-                "Age = 19\n" +
-                "BMI = 25\n" +
-                "Health conditions = Asthma\n" +
-                "Experience = Beginner\n" +
-                "Goal = Run a marathon\n" +
-                "Motivation = Want to run a marathon with friends\n" +
-                "Confidence out of 10 = 3\n" +
-                "Goal Category = Stamina\n" +
-                "Plan duration in days = 42\n" +
-                "\n" +
-                "You are only allowed to set 1 main task per day.\n" +
+        if(userInfo.getGender() != null){
+            prompt.append("Gender = ").append(userInfo.getGender()).append("\n");
+        }
+        if(userInfo.getAge() != null){
+            prompt.append("Age = ").append(userInfo.getAge()).append("\n");
+        }
+        if(userInfo.getBmi() != null){
+            prompt.append("BMI = ").append(userInfo.getBmi()).append("\n");
+        }
+        if(userInfo.getHealthCondition() != null){
+            prompt.append("Health Conditions = ").append(userInfo.getHealthCondition()).append("\n");
+        }
+        if(userInfo.getExperience() != null){
+            prompt.append("Experience = ").append(userInfo.getExperience()).append("\n");
+        }
+        if(userInfo.getTargetGoal() != null){
+            prompt.append("Goal = ").append(userInfo.getTargetGoal()).append("\n");
+        }
+        if(userInfo.getMotivation() != null){
+            prompt.append("Motivation = ").append(userInfo.getMotivation()).append("\n");
+        }
+        if(userInfo.getConfidenceLevel() != null){
+            prompt.append("Confidence out of 10 = ").append(userInfo.getConfidenceLevel()).append("\n");
+        }
+        if(userInfo.getGoalCategory() != null){
+            prompt.append("Goal category = ").append(userInfo.getGoalCategory()).append("\n");
+        }
+        if(userInfo.getDuration() != null){
+            prompt.append("Plan duration in days = ").append(userInfo.getDuration()).append("\n");
+        }
+
+        prompt.append("You are only allowed to set 1 main task per day.\n" +
                 "\n" +
                 "Return a JSON object with a \"tasks\" array, where each item has:\n" +
                 "\n" +
                 "Title - short name for the task\n" +
                 "Description - short description of what the task is\n" +
                 "\n" +
-                "Only output valid JSON. No extra text.";
+                "Only output valid JSON. No extra text.");
 
-        return prompt;
+        return prompt.toString();
     }
 
     @Transactional
-    public void setTasks() {
-        taskGenInfo userInfo = new taskGenInfo();
+    public void setTasks(Long userId) {
+        taskGenInfo userInfo = getTaskGenInfo(userId);
 
         String prompt = buildPrompt(userInfo);
         List<generatedTask> generatedTasks = generateTasks(prompt);
 
+        int dayOffset = 0;
         List<task> tasks = generatedTasks.stream().map(dto -> {
             task task = new task();
             task.setUserId(1L);
             task.setTaskTitle(dto.getTitle());
             task.setTaskDescription(dto.getDescription());
-            task.setTaskDate(LocalDate.now());
+            task.setTaskDate(LocalDate.now().plusDays(dayOffset));
             task.setStatus(taskStatus.Pending);
             task.setLocked(false);
             return task;
@@ -145,7 +170,6 @@ public class taskGenService {
 
     public void previousDay() {
         dateOffset--;
-
     }
 
     public List<task> getAllTasks() {
@@ -182,5 +206,32 @@ public class taskGenService {
                 taskRepository.save(task);
             }
         }
+    }
+
+    private taskGenInfo getTaskGenInfo(Long userId) {
+        List<Answer> answers = answerRepository.findByUserIdOrderByQuestionIdAsc(userId);
+
+        Map<Long, String> byQuestionId = answers.stream()
+                .collect(Collectors.toMap(
+                        Answer::getQuestionId,
+                        Answer::getResponse,
+                        (a, b) -> a
+                ));
+
+        taskGenInfo taskGenInfo = new taskGenInfo();
+
+        taskGenInfo.setGender(byQuestionId.get(1L));
+        taskGenInfo.setAge(Integer.parseInt(byQuestionId.get(2L)));
+        taskGenInfo.setBmi(parseDouble(byQuestionId.get(3L)));
+        taskGenInfo.setHealthCondition(byQuestionId.get(4L));
+        taskGenInfo.setExperience(byQuestionId.get(8L));
+        taskGenInfo.setTargetGoal(byQuestionId.get(11L));
+        taskGenInfo.setMotivation(byQuestionId.get(12L));
+        taskGenInfo.setConfidenceLevel(Integer.parseInt(byQuestionId.get(13L)));
+        taskGenInfo.setGoalCategory("General fitness");
+        taskGenInfo.setStartDate(LocalDate.now());
+        taskGenInfo.setDuration(42);
+
+        return taskGenInfo;
     }
 }

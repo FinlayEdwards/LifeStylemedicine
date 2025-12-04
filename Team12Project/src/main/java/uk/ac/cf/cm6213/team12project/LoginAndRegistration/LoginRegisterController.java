@@ -11,6 +11,7 @@ import org.springframework.web.servlet.ModelAndView;
 import uk.ac.cf.cm6213.team12project.questionnaire.Answer;
 import uk.ac.cf.cm6213.team12project.questionnaire.AnswerController;
 import uk.ac.cf.cm6213.team12project.questionnaire.AnswerService;
+import uk.ac.cf.cm6213.team12project.taskGeneration.taskGenService;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -23,10 +24,12 @@ public class LoginRegisterController {
 
     private  UserService userService;
     private final AnswerService answerService;
+    private final taskGenService taskGenService;
 
-    public LoginRegisterController(UserService userService, AnswerService answerService) {
+    public LoginRegisterController(UserService userService, AnswerService answerService, taskGenService taskGenService) {
         this.userService = userService;
         this.answerService = answerService;
+        this.taskGenService = taskGenService;
     }
 
     @ModelAttribute("user")
@@ -104,6 +107,9 @@ public class LoginRegisterController {
         }
 
         answerService.saveBatch(answerEntities);
+
+        taskGenService.setTasks(savedUser.getId());
+
         sessionStatus.setComplete();
         return "OK";
     }
