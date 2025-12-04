@@ -173,7 +173,7 @@
             }
 
             try {
-                const res = await fetch("/batch", {
+                const res = await fetch("/register/questionnaire", {
                     method: "POST",
                     headers: {"Content-Type": "application/json"},
                     body: JSON.stringify(answers)
@@ -184,7 +184,7 @@
                     throw new Error("Server error: " + res.status + " - " + text);
                 }
 
-                alert("Answers submitted successfully!");
+                window.location.href = "/login?success";
             } catch (err) {
                 console.error(err);
                 alert("Failed to submit answers: " + err.message);
