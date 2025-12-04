@@ -45,6 +45,7 @@
                      th:each="task : ${week}"
                      th:data-task-id="${task.taskId}"
                      th:data-task-date="${task.taskDate}"
+                     th:data-task-title="${task.taskTitle}"
                      th:data-task-desc="${task.taskDescription}"
 
                      th:classappend="
@@ -63,7 +64,7 @@
          ">
 
                     <div class="task-content">
-                        <span class="task-title" th:text="${task.taskDescription}"></span>
+                        <span class="task-title" th:text="${task.taskTitle}"></span>
                     </div>
 
                 </div>
@@ -79,7 +80,7 @@
 
         <span id="closeReflectionModal" class="close">&times;</span>
 
-        <h3 id="modalTitle">Goal</h3>
+        <h3 id="modalTitle" >Goal</h3>
         <p id="modalGoalDesc"></p>
 
         <label class="checkbox-container">
