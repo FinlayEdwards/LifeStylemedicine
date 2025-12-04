@@ -13,7 +13,7 @@
     <content url="file://$MODULE_DIR$/../../Team12Project/src/test">
       <sourceFolder url="file://$MODULE_DIR$/../../Team12Project/src/test/java" isTestSource="true" />
     </content>
-    <orderEntry type="jdk" jdkName="ms-21" jdkType="JavaSDK" />
+    <orderEntry type="jdk" jdkName="21" jdkType="JavaSDK" />
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="module" module-name="Team12Project.main" />
     <orderEntry type="library" name="Gradle: org.springframework.boot:spring-boot-starter-thymeleaf:3.5.7" level="project" />

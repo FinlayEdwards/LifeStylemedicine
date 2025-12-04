@@ -4,6 +4,11 @@
     <facet external-system-id="GRADLE" type="web" name="Web">
       <configuration>
         <webroots />
+        <sourceRoots>
+          <root url="file://$MODULE_DIR$/../../Team12Project/build/generated/sources/annotationProcessor/java/main" />
+          <root url="file://$MODULE_DIR$/../../Team12Project/src/main/java" />
+          <root url="file://$MODULE_DIR$/../../Team12Project/src/main/resources" />
+        </sourceRoots>
       </configuration>
     </facet>
   </component>
@@ -17,7 +22,7 @@
       <sourceFolder url="file://$MODULE_DIR$/../../Team12Project/src/main/java" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/../../Team12Project/src/main/resources" type="java-resource" />
     </content>
-    <orderEntry type="jdk" jdkName="ms-21" jdkType="JavaSDK" />
+    <orderEntry type="jdk" jdkName="21" jdkType="JavaSDK" />
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="library" scope="PROVIDED" name="Gradle: org.projectlombok:lombok:1.18.42" level="project" />
     <orderEntry type="library" name="Gradle: org.springframework.boot:spring-boot-starter-thymeleaf:3.5.7" level="project" />
