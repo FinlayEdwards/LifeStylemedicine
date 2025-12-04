@@ -20,7 +20,8 @@ document.querySelectorAll(".roadmap-cell").forEach(cell => {
     cell.addEventListener("click", async () => {
         const title = cell.dataset.taskTitle;
         modalTitle.innerText = title;
-        const description = cell.dataset.taskDescription;
+
+        const description = cell.dataset.taskDesc;
         modalGoalDesc.innerText = description;
         if (
             cell.classList.contains("cell-past-incomplete") ||
@@ -32,7 +33,7 @@ document.querySelectorAll(".roadmap-cell").forEach(cell => {
         activeCell = cell;
         activeTaskId = cell.dataset.taskId;
 
-        modalGoalDesc.textContent = cell.dataset.taskDescription;
+        modalGoalDesc.textContent = cell.dataset.taskDesc;
 
         reflectionText.classList.add("hidden");
         saveReflectionBtn.classList.add("hidden");

@@ -82,14 +82,16 @@
         <span id="closeReflectionModal" class="close">&times;</span>
 
         <h3 id="modalTitle" >Goal</h3>
-        <p id="modalGoalDesc"></p>
+        <p id="modalGoalDesc">Desc</p>
 
-        <label class="checkbox-container">
-            <input type="checkbox" id="completeCheckbox">
-            Mark as complete
-        </label>
+        <div class="reflection-section">
+            <label class="checkbox-container">
+                <input type="checkbox" id="completeCheckbox">
+                Mark as complete
+            </label>
 
-        <textarea id="reflectionText" rows="6" placeholder="Write reflection..." class="hidden"></textarea>
+            <textarea id="reflectionText" rows="4" placeholder="Write reflection..." class="hidden"></textarea>
+        </div>
 
         <button id="saveReflectionBtn" class="btn save-btn hidden">Save Reflection</button>
         <button id="editReflectionBtn" class="btn save-btn hidden">Edit Reflection</button>
