@@ -14,6 +14,7 @@ import uk.ac.cf.cm6213.team12project.questionnaire.AnswerRepository;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
 import static java.lang.Double.parseDouble;
@@ -137,13 +138,13 @@ public class taskGenService {
         String prompt = buildPrompt(userInfo);
         List<generatedTask> generatedTasks = generateTasks(prompt);
 
-        int dayOffset = 0;
+        AtomicInteger dayOffSet = new AtomicInteger(0);
         List<task> tasks = generatedTasks.stream().map(dto -> {
             task task = new task();
-            task.setUserId(1L);
+            task.setUserId(userId);
             task.setTaskTitle(dto.getTitle());
             task.setTaskDescription(dto.getDescription());
-            task.setTaskDate(LocalDate.now().plusDays(dayOffset));
+            task.setTaskDate(LocalDate.now().plusDays(dayOffSet.getAndIncrement()));
             task.setStatus(taskStatus.Pending);
             task.setLocked(false);
             return task;
