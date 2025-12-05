@@ -1,0 +1,110 @@
+body {
+    background: #f5f7fb;
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+}
+
+.app-page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 16px;
+}
+
+.app-page-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.app-page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.app-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    padding: 24px 32px;
+    max-width: 600px;
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.app-card-title {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+    color: #0052cc;
+}
+
+.app-label {
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.app-form-group {
+    margin-bottom: 14px;
+}
+
+.app-card input[type="text"],
+.app-card input[type="email"],
+.app-card input[type="date"],
+.app-card input[type="time"],
+.app-card textarea,
+.app-card select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+}
+
+.app-submit-btn {
+    display: block;
+    width: 100%;
+    padding: 10px 0;
+    margin-top: 8px;
+    background-color: #198754;
+    color: #fff;
+    border-radius: 6px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.app-submit-btn:hover {
+    background-color: #157347;
+}
+
+.app-list-header {
+    margin-bottom: 10px;
+}
+
+.app-card table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.app-card th,
+.app-card td {
+    padding: 8px 6px;
+    text-align: left;
+}
+
+.app-card thead th {
+    border-bottom: 1px solid #dee2e6;
+    font-weight: 600;
+    color: #555;
+}
+
+.app-card tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
