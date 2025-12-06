@@ -1,15 +1,23 @@
 .navbar {
-    background-color: #007BFF;
-    width: 200px;
+    --nav-bg: #0f172a;
+    --nav-accent: #3b82f6;
+    --nav-hover: #1d283a;
+    --nav-text: #e5e7eb;
+    --nav-text-muted: #9ca3af;
+
+    background: linear-gradient(180deg, #111827, #020617);
+    width: 230px;
     height: 100vh;
     position: fixed;
-    top: 0;
-    left: 0;
-    padding-top: 20px;
-
+    inset-block: 0;
+    left:0;
+    padding: 24px 16px;
+    display: flex;
     flex-direction: column;
     justify-content: space-between;
-    display: flex;
+    box-shadow: 4px 0 18px rgba(0,0,0, 0.35);
+    border-right:  1px solid rgba(148, 163, 184, 0.25);
+    box-sizing: border-box;;
 }
 
 .navbar ul {
@@ -18,18 +26,71 @@
     margin: 0;
 }
 
+.navbar .nav-left{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.navbar .nav-right{
+    margin-top: 24px;
+}
+
 .navbar li {
-    margin: 15px 0;
+    margin: 0;
 }
 
 .navbar a {
-    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #e5e7eb;
     text-decoration: none;
-    font-weight: bold;
-    display: block;
-    padding: 10px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 10px 12px;
+    border-radius: 999px;
+    transition:
+            background-color 0.18s ease,
+            color 0.18s ease,
+            transform 0.1s ease;
 }
 
 .navbar a:hover {
-    background-color: #0056b3;
+    background-color: #1d283a;
+    transform: translateX(2px);
+}
+
+.navbar li.active > a {
+    background: radial-gradient(circle at left,  #3b82f6, transparent 65%);
+    color: #ffffff;
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.6);
+}
+
+.navbar .nav-right a {
+    font-size: 0.9rem;
+    color: #9ca3af;
+}
+
+.navbar .nav-right a:hover {
+    color: #ffffff;
+    background-color: rgba(248, 113, 113, 0.12);
+}
+
+.main-content {
+    margin-left: 230px;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        width: 200px;
+        padding-inline: 12px;
+    }
+
+    .main-content {
+        margin-left: 200px;
+        padding: 16px;
+    }
 }
