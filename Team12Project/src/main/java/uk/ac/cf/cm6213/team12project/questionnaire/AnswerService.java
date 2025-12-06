@@ -18,7 +18,5 @@ public class AnswerService {
 
     public List<Answer> saveBatch(List<Answer> answers) {
         return answerRepository.saveAll(answers);
-
-
     }
 }
