@@ -1,4 +1,4 @@
-package uk.ac.cf.cm6213.team12project.infoSearchTool;
+package uk.ac.cf.cm6213.team12project.AiImplementation.infoSearchTool;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
@@ -15,7 +15,6 @@ public class searchToolController {
 
     private UserRepository userRepository;
     private UserService userService;
-
     public searchToolController(UserService userService, UserRepository userRepository) {
         this.userService = userService;
         this.userRepository = userRepository;

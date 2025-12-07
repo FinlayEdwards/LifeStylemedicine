@@ -1,7 +1,6 @@
 package uk.ac.cf.cm6213.team12project.LoginAndRegistration;
 
 import jakarta.validation.Valid;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -11,7 +10,7 @@ import org.springframework.web.servlet.ModelAndView;
 import uk.ac.cf.cm6213.team12project.questionnaire.Answer;
 import uk.ac.cf.cm6213.team12project.questionnaire.AnswerController;
 import uk.ac.cf.cm6213.team12project.questionnaire.AnswerService;
-import uk.ac.cf.cm6213.team12project.taskGeneration.taskGenService;
+import uk.ac.cf.cm6213.team12project.AiImplementation.taskGeneration.taskGenService;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
