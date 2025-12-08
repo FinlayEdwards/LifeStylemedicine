@@ -1,69 +1,430 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <title>Fitness Info</title>
-    <link th:href="@{/styles/css/InfoPageStyle.css}" rel="stylesheet">
+
+    <title>Health & Fitness Info</title>
+
+    <style>
+
+        /* General reset */
+
+        body {
+
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+            margin: 0;
+
+            padding: 0;
+
+            background: #f4f7f9;
+
+            color: #333;
+
+        }
+
+
+
+        /* Container */
+
+        .container {
+
+            max-width: 800px;
+
+            margin: 40px auto;
+
+            padding: 30px; /* Increased padding slightly */
+
+            background: #fff;
+
+            border-radius: 8px;
+
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+
+        }
+
+
+
+        /* Header */
+
+        header h1 {
+
+            color: #2c3e50;
+
+            margin-bottom: 10px;
+
+        }
+
+
+
+        .welcome-message {
+
+            font-size: 1.1em;
+
+            color: #555;
+
+            line-height: 1.6;
+
+        }
+
+
+
+        /* Info section */
+
+        .info-section {
+
+            margin-top: 30px;
+
+            padding-bottom: 20px;
+
+            border-bottom: 1px solid #eee;
+
+        }
+
+
+
+        .info-section h2, .resource-section h2 {
+
+            color: #e74c3c; /* A slightly warmer, health-focused color */
+
+            margin-bottom: 15px;
+
+            font-size: 1.4em;
+
+        }
+
+
+
+        .info-section ul {
+
+            list-style: none;
+
+            padding: 0;
+        }
+
+
+
+        .info-section li {
+
+            background: #fdf6f5; /* Light background for list item */
+
+            margin: 8px 0;
+
+            padding: 12px;
+
+            border-radius: 5px;
+
+            font-size: 1em;
+
+            border-left: 4px solid #e74c3c; /* Accent bar */
+
+        }
+
+
+
+        /* Visual Guide Section */
+
+        .visual-guide {
+
+            text-align: center;
+
+            background: #f8f9fa;
+
+            padding: 15px;
+
+            border-radius: 8px;
+
+            margin-top: 15px;
+
+        }
+
+
+
+        .visual-guide img {
+
+            max-width: 100%;
+
+            height: auto;
+
+            border-radius: 4px;
+
+        }
+
+
+
+        .caption {
+
+            font-size: 0.9em;
+
+            color: #666;
+
+            margin-top: 8px;
+
+            font-style: italic;
+
+        }
+
+
+
+        /* --- NEW: Resource Grid for Links --- */
+
+        .resource-section {
+
+            margin-top: 30px;
+
+        }
+
+
+
+        .resource-grid {
+
+            display: grid;
+
+            grid-template-columns: 1fr; /* Default to single column for mobile */
+
+            gap: 15px;
+
+        }
+
+
+
+        @media (min-width: 600px) {
+
+            .resource-grid {
+
+                grid-template-columns: 1fr 1fr; /* Two columns on larger screens */
+
+            }
+
+        }
+
+
+
+        .resource-card {
+
+            display: block;
+
+            background: #ffffff;
+
+            border: 1px solid #e0e0e0;
+
+            border-radius: 8px;
+
+            padding: 15px;
+
+            text-decoration: none;
+
+            color: #333;
+
+            transition: transform 0.2s, box-shadow 0.2s;
+
+        }
+
+
+
+        .resource-card:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+
+            border-color: #005eb8; /* NHS Blue style */
+
+        }
+
+
+
+        .resource-card h3 {
+
+            color: #005eb8; /* NHS Blue */
+
+            font-size: 1.1em;
+
+            margin: 0 0 8px 0;
+
+        }
+
+
+
+        .resource-card p {
+
+            font-size: 0.9em;
+
+            color: #666;
+
+            margin: 0 0 10px 0;
+
+        }
+
+
+
+        .link-text {
+
+            font-weight: bold;
+
+            font-size: 0.85em;
+
+            color: #005eb8;
+
+        }
+
+
+
+        /* Footer */
+
+        footer {
+
+            margin-top: 40px;
+
+            padding-top: 20px;
+
+            border-top: 1px solid #eee;
+
+            text-align: center;
+
+            font-size: 0.9em;
+
+            color: #888;
+
+        }
+
+    </style>
+
 </head>
+
 <body>
+
 <div class="container">
+
     <header>
-        <h1 th:text="'Hello ' + ${user.username} + '!'"></h1>
+
+        <h1>Hello User!</h1>
+
         <p class="welcome-message">
-            Welcome to your personalised fitness info page. Since you are aiming for a marathon, we have curated trusted resources to get you there safely.
+
+            Welcome to your personalised health and fitness info page. We've curated resources to help you safely achieve your goal of <bold>losing 10kg</bold>, especially while managing <bold>diabetes</bold> and starting with <bold>beginner</bold> experience.
+
         </p>
+
     </header>
 
-    <section class="info-section">
-        <h2>Your Fitness Foundations</h2>
-        <ul>
-            <li>🏃 <strong>Pacing:</strong> As a beginner, start slow. If you can't hold a conversation while running, slow down.</li>
-            <li>🫁 <strong>Asthma Safety:</strong> Always carry your inhaler. Cold air can be a trigger—consider a buff/scarf over your mouth in winter.</li>
-            <li>💤 <strong>Recovery:</strong> Sleep is when your muscles actually grow. Don't skip it!</li>
-        </ul>
-    </section>
+
 
     <section class="info-section">
-        <h2>Pro Tip: Good Running Form</h2>
-        <p>Since you are just starting, focusing on form now will prevent shin splints and knee pain later.</p>
+
+        <h2>Your Health & Wellness Priorities</h2>
+
+        <ul>
+
+            <li>🩸 <bold>Diabetes Management:</bold> Before starting any new exercise or diet, <bold>consult your doctor or diabetes care team</bold>. Regular exercise can improve insulin sensitivity, but you must monitor your blood sugar closely, especially when starting out.</li>
+
+            <li>⚖️ <bold>Weight Loss:</bold> A safe and sustainable goal is to lose around 0.5kg to 1kg (1lb to 2lb) per week. Focus on <bold>small, consistent changes</bold> to diet and exercise.</li>
+
+            <li>🚶 <bold>Starting Exercise:</bold> As a beginner, focus on <bold>walking</bold>. Aim for a brisk 30-minute walk 5 times a week. This is low-impact and highly effective for health and weight management.</li>
+
+            <li>🥗 <bold>Nutrition:</bold> Losing weight is primarily achieved through diet. Focus on consuming a balanced diet rich in vegetables, lean proteins, and whole grains, keeping your diabetes in mind.</li>
+
+        </ul>
+
+    </section>
+
+
+
+    <section class="info-section">
+
+        <h2>Understanding BMI and Health</h2>
+
+        <p>Your BMI of 30 falls into the obese category. Losing your goal of 10kg is a great step that will significantly reduce your risk of related health issues and improve your diabetes management.</p>
+
+
 
         <div class="visual-guide">
 
-            <img th:src="@{/IMGs/licensed-image.jpeg}"  alt="A descriptive name for the image" width="400" height="250">
 
-            <p class="caption">Key focus: Keep your head up and land on your mid-foot, not your heels.</p>
+
+            <p class="caption">The BMI chart helps assess general health risk. Moving down a category has significant health benefits.</p>
+
         </div>
+
     </section>
+
+
 
     <section class="resource-section">
+
         <h2>Trusted Resources (NHS & UK Health)</h2>
+
         <div class="resource-grid">
 
-            <a href="https://www.nhs.uk/live-well/exercise/get-running-with-couch-to-5k/" target="_blank" class="resource-card">
-                <h3>NHS Couch to 5K</h3>
-                <p>The absolute best start for beginners. It builds you up gradually over 9 weeks.</p>
+
+
+            <a href="https://www.nhs.uk/conditions/diabetes/" target="_blank" class="resource-card">
+
+                <h3>NHS Diabetes Guide</h3>
+
+                <p>Official information on living with diabetes, including diet and exercise advice.</p>
+
                 <span class="link-text">Visit NHS Site &rarr;</span>
+
             </a>
 
-            <a href="https://www.asthmaandlung.org.uk/living-with-asthma/keeping-active" target="_blank" class="resource-card">
-                <h3>Asthma & Lung UK: Active Living</h3>
-                <p>Official advice on managing asthma symptoms while training for endurance.</p>
+
+
+            <a href="https://www.nhs.uk/better-health/lose-weight/" target="_blank" class="resource-card">
+
+                <h3>NHS Weight Loss Plan</h3>
+
+                <p>The free 12-week plan provides a safe, simple structure for diet and activity to help you lose weight.</p>
+
+                <span class="link-text">View 12-Week Plan &rarr;</span>
+
+            </a>
+
+
+
+            <a href="https://www.diabetes.org.uk/guide-to-diabetes/managing-your-diabetes/exercise" target="_blank" class="resource-card">
+
+                <h3>Diabetes UK: Exercise Safely</h3>
+
+                <p>Essential advice on how to monitor blood sugar, manage medication, and exercise with diabetes.</p>
+
                 <span class="link-text">Read Safety Guide &rarr;</span>
+
             </a>
 
-            <a href="https://www.bhf.org.uk/how-you-can-help/events/training-zone/running-training-zone/marathon-training-schedule-beginners" target="_blank" class="resource-card">
-                <h3>BHF Marathon Guide</h3>
-                <p>A trusted beginner's schedule from the British Heart Foundation.</p>
-                <span class="link-text">View Schedule &rarr;</span>
+
+
+            <a href="https://www.nhs.uk/live-well/exercise/easy-ways-to-get-more-active/" target="_blank" class="resource-card">
+
+                <h3>NHS Easy Ways to be Active</h3>
+
+                <p>Low-impact, beginner-friendly activities to build confidence and fitness consistency.</p>
+
+                <span class="link-text">Find Activities &rarr;</span>
+
             </a>
+
+
 
         </div>
+
     </section>
 
+
+
     <footer>
-        <p>Powered by NHS, Asthma + Lung UK & British Heart Foundation resources.</p>
-        <p><em>Always consult your GP before starting a new intense exercise regime.</em></p>
+
+        <p>Powered by NHS and Diabetes UK resources.</p>
+
+        <p><em><bold>Always consult your GP or diabetes care team before starting a new intense exercise or diet regime.</bold></em></p>
+
     </footer>
+
 </div>
+
 </body>
+
 </html>
