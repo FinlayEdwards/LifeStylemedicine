@@ -5,6 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6f856eca-aa6f-4c41-9f94-db3a2ade7024" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/data_source_mapping.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Team12Project/src/main/resources/static/styles/css/navbar.css" beforeDir="false" afterPath="$PROJECT_DIR$/Team12Project/src/main/resources/static/styles/css/navbar.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Team12Project/src/main/resources/templates/InfoSearch.html" beforeDir="false" afterPath="$PROJECT_DIR$/Team12Project/src/main/resources/templates/InfoSearch.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Team12Project/src/main/resources/templates/appointments/appointments-page.html" beforeDir="false" afterPath="$PROJECT_DIR$/Team12Project/src/main/resources/templates/appointments/appointments-page.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Team12Project/src/main/resources/templates/fragments/navbar.html" beforeDir="false" afterPath="$PROJECT_DIR$/Team12Project/src/main/resources/templates/fragments/navbar.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Team12Project/src/main/resources/templates/goal-roadmap.html" beforeDir="false" afterPath="$PROJECT_DIR$/Team12Project/src/main/resources/templates/goal-roadmap.html" afterDir="false" />
+
       <change beforePath="$PROJECT_DIR$/Team12Project/src/main/java/uk/ac/cf/cm6213/team12project/taskGeneration/taskGenService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Team12Project/src/main/java/uk/ac/cf/cm6213/team12project/taskGeneration/taskGenService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Team12Project/src/main/resources/static/styles/css/questionnaire.css" beforeDir="false" afterPath="$PROJECT_DIR$/Team12Project/src/main/resources/static/styles/css/questionnaire.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Team12Project/src/main/resources/templates/Questionnaire.html" beforeDir="false" afterPath="$PROJECT_DIR$/Team12Project/src/main/resources/templates/Questionnaire.html" afterDir="false" />
@@ -81,7 +89,11 @@
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+<<<<<<< .idea/workspace.xml
+    &quot;git-widget-placeholder&quot;: &quot;navbar&quot;,
+=======
     &quot;git-widget-placeholder&quot;: &quot;loading-page&quot;,
+>>>>>>> .idea/workspace.xml
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;C:/Users/hkuma/OneDrive/Documents/Year 2 Team Project/team-12&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
@@ -165,6 +177,7 @@
       <workItem from="1765045565746" duration="356000" />
       <workItem from="1765045932487" duration="37000" />
       <workItem from="1765045978072" duration="11355000" />
+      <workItem from="1765280498003" duration="1422000" />
       <workItem from="1765280498003" duration="5684000" />
       <workItem from="1765288526411" duration="1361000" />
     </task>
