@@ -193,13 +193,10 @@ public class taskGenService {
 
         for (task task : tasks) {
 
-            // Skip tasks that are in the future
             if (task.getTaskDate().isAfter(today)) {
                 continue;
             }
 
-            // If the day has passed and the task was never completed,
-            // set it to "incomplete"
             if ((task.getStatus() == taskStatus.Pending) &&
                     task.getTaskDate().isBefore(today)) {
 
