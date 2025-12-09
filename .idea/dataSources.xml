@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
-    <data-source source="LOCAL" name="@localhost" uuid="68dfe9cd-50d4-4198-b52d-8970b88448a9">
+    <data-source source="LOCAL" name="@localhost" uuid="56c9d6ba-6dc4-4245-9bcc-b35a4c89a780">
       <driver-ref>mariadb</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>org.mariadb.jdbc.Driver</jdbc-driver>

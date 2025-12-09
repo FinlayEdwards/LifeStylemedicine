@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="dataSourceStorageLocal" created-in="IU-252.27397.103">
-    <data-source name="@localhost" uuid="68dfe9cd-50d4-4198-b52d-8970b88448a9">
+    <data-source name="@localhost" uuid="56c9d6ba-6dc4-4245-9bcc-b35a4c89a780">
       <database-info product="MariaDB" version="11.8.5-MariaDB" jdbc-version="4.2" driver-name="MariaDB Connector/J" driver-version="3.3.3" dbms="MARIADB" exact-version="11.8.5" exact-driver-version="3.3">
         <extra-name-characters>#@</extra-name-characters>
         <identifier-quote-string>`</identifier-quote-string>

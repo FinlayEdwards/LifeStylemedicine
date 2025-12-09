@@ -1356,7 +1356,7 @@ lifestylemedicine|schema||Team12User|localhost|UPDATE|G</Grants>
     <schema id="555" parent="1" name="lifestylemedicine">
       <AutoIntrospectionLevel>3</AutoIntrospectionLevel>
       <LastIntrospectionLevel>3</LastIntrospectionLevel>
-      <LastIntrospectionLocalTimestamp>2025-12-06.19:05:43</LastIntrospectionLocalTimestamp>
+      <LastIntrospectionLocalTimestamp>2025-12-09.14:00:34</LastIntrospectionLocalTimestamp>
       <CollationName>utf8mb4_uca1400_ai_ci</CollationName>
     </schema>
     <schema id="556" parent="1" name="test">
@@ -1522,7 +1522,7 @@ lifestylemedicine|schema||Team12User|localhost|UPDATE|G</Grants>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="591" parent="562" name="id">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>3</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>bigint(20)|0s</StoredType>

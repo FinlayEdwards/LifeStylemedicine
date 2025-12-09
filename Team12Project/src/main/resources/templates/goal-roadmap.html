@@ -8,8 +8,8 @@
 
 <body th:attr="data-user-id=${userId}">
 <div th:replace="fragments/navbar :: navbar('goal-roadmap')"></div>
-
 <div class="main-content">
+
 
     <div class="container">
 
@@ -17,10 +17,10 @@
             <h1>Goal Roadmap</h1>
             <p class="daily-goal">Track your goal for each day.</p>
 
-            <!--        <div class="profile-wrapper">-->
-            <!--            <a href="/home-page" class="btn profile-btn">Home</a>-->
-            <!--            <a href="/profile" class="btn goal-btn">Profile Page</a>-->
-            <!--        </div>-->
+    <!--        <div class="profile-wrapper">-->
+    <!--            <a href="/home-page" class="btn profile-btn">Home</a>-->
+    <!--            <a href="/profile" class="btn goal-btn">Profile Page</a>-->
+    <!--        </div>-->
 
             <div class="test-controls">
                 <button id="prevDayBtn" class="btn small-btn">Previous Day</button>
@@ -52,22 +52,22 @@
                          th:data-task-desc="${task.taskDescription}"
 
                          th:classappend="
-    ${task.taskDate.isEqual(todayDate)} ?
-        ' cell-today' :
+        ${task.taskDate.isEqual(todayDate)} ?
+            ' cell-today' :
 
-    (${task.taskDate.isBefore(todayDate)} ?
-        (
-            ${task.status.name() == 'Completed'} ?
-                ' cell-complete' :
-                ' cell-past-incomplete'
+        (${task.taskDate.isBefore(todayDate)} ?
+            (
+                ${task.status.name() == 'Completed'} ?
+                    ' cell-complete' :
+                    ' cell-past-incomplete'
+            )
+            :
+            ' cell-future'
         )
-        :
-        ' cell-future'
-    )
-">
+    ">
 
 
-                        <div class="task-content">
+                    <div class="task-content">
                             <span class="task-title" th:text="${task.taskTitle}"></span>
                         </div>
 
@@ -102,9 +102,8 @@
         </div>
     </div>
 
+
     <script th:src="@{/styles/js/goal-roadmap.js}"></script>
-
 </div>
-
 </body>
 </html>
