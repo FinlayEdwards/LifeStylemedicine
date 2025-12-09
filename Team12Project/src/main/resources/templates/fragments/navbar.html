@@ -4,8 +4,16 @@
 <body>
 
 <div th:fragment="navbar(activePage)">
+
+    <button class="navbar-toggle" type="button" onclick="toggleNavbar()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
     <link th:href="@{/styles/css/navbar.css}" rel="stylesheet">
-    <nav class="navbar">
+
+    <nav class="navbar" id="sidebar">
         <ul class="nav-left">
             <li th:classappend="${activePage} == 'profile' ? ' active'"><a th:href="@{/profile}">Profile</a></li>
             <li th:classappend="${activePage} == 'information' ? ' active'"><a th:href="@{/infoSearch}">Information</a></li>
@@ -17,6 +25,12 @@
             <li><a th:href="@{/logout}">Logout</a></li>
         </ul>
     </nav>
+
+    <script>
+        function toggleNavbar(){
+            document.body.classList.toggle('sidebar-collapsed');
+        }
+    </script>
 </div>
 </body>
 </html>

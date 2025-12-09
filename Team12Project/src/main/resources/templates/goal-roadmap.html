@@ -9,47 +9,49 @@
 <body th:attr="data-user-id=${userId}">
 <div th:replace="fragments/navbar :: navbar('goal-roadmap')"></div>
 
-<div class="container">
+<div class="main-content">
 
-    <header>
-        <h1>Goal Roadmap</h1>
-        <p class="daily-goal">Track your goal for each day.</p>
+    <div class="container">
 
-<!--        <div class="profile-wrapper">-->
-<!--            <a href="/home-page" class="btn profile-btn">Home</a>-->
-<!--            <a href="/profile" class="btn goal-btn">Profile Page</a>-->
-<!--        </div>-->
+        <header>
+            <h1>Goal Roadmap</h1>
+            <p class="daily-goal">Track your goal for each day.</p>
 
-        <div class="test-controls">
-            <button id="prevDayBtn" class="btn small-btn">Previous Day</button>
-            <button id="nextDayBtn" class="btn small-btn">Next Day</button>
-        </div>
-    </header>
+            <!--        <div class="profile-wrapper">-->
+            <!--            <a href="/home-page" class="btn profile-btn">Home</a>-->
+            <!--            <a href="/profile" class="btn goal-btn">Profile Page</a>-->
+            <!--        </div>-->
 
-
-    <section class="roadmap-section">
-        <div class="roadmap-grid">
-
-            <div class="roadmap-row roadmap-header-row">
-                <div class="roadmap-day">Mon</div>
-                <div class="roadmap-day">Tue</div>
-                <div class="roadmap-day">Wed</div>
-                <div class="roadmap-day">Thu</div>
-                <div class="roadmap-day">Fri</div>
-                <div class="roadmap-day">Sat</div>
-                <div class="roadmap-day">Sun</div>
+            <div class="test-controls">
+                <button id="prevDayBtn" class="btn small-btn">Previous Day</button>
+                <button id="nextDayBtn" class="btn small-btn">Next Day</button>
             </div>
+        </header>
 
-            <div th:each="week : ${weeks}" class="roadmap-row">
 
-                <div class="roadmap-cell"
-                     th:each="task : ${week}"
-                     th:data-task-id="${task.taskId}"
-                     th:data-task-date="${task.taskDate}"
-                     th:data-task-title="${task.taskTitle}"
-                     th:data-task-desc="${task.taskDescription}"
+        <section class="roadmap-section">
+            <div class="roadmap-grid">
 
-                     th:classappend="
+                <div class="roadmap-row roadmap-header-row">
+                    <div class="roadmap-day">Mon</div>
+                    <div class="roadmap-day">Tue</div>
+                    <div class="roadmap-day">Wed</div>
+                    <div class="roadmap-day">Thu</div>
+                    <div class="roadmap-day">Fri</div>
+                    <div class="roadmap-day">Sat</div>
+                    <div class="roadmap-day">Sun</div>
+                </div>
+
+                <div th:each="week : ${weeks}" class="roadmap-row">
+
+                    <div class="roadmap-cell"
+                         th:each="task : ${week}"
+                         th:data-task-id="${task.taskId}"
+                         th:data-task-date="${task.taskDate}"
+                         th:data-task-title="${task.taskTitle}"
+                         th:data-task-desc="${task.taskDescription}"
+
+                         th:classappend="
     ${task.taskDate.isEqual(todayDate)} ?
         ' cell-today' :
 
@@ -65,43 +67,44 @@
 ">
 
 
-                <div class="task-content">
-                        <span class="task-title" th:text="${task.taskTitle}"></span>
+                        <div class="task-content">
+                            <span class="task-title" th:text="${task.taskTitle}"></span>
+                        </div>
+
                     </div>
-
                 </div>
+
             </div>
-
-        </div>
-    </section>
-
-</div>
-
-<div id="reflectionModal" class="modal">
-    <div class="modal-content animate">
-
-        <span id="closeReflectionModal" class="close">&times;</span>
-
-        <h3 id="modalTitle" >Goal</h3>
-        <p id="modalGoalDesc">Desc</p>
-
-        <div class="reflection-section">
-            <label class="checkbox-container">
-                <input type="checkbox" id="completeCheckbox">
-                Mark as complete
-            </label>
-
-            <textarea id="reflectionText" rows="4" placeholder="Write reflection..." class="hidden"></textarea>
-        </div>
-
-        <button id="saveReflectionBtn" class="btn save-btn hidden">Save Reflection</button>
-        <button id="editReflectionBtn" class="btn save-btn hidden">Edit Reflection</button>
+        </section>
 
     </div>
+
+    <div id="reflectionModal" class="modal">
+        <div class="modal-content animate">
+
+            <span id="closeReflectionModal" class="close">&times;</span>
+
+            <h3 id="modalTitle" >Goal</h3>
+            <p id="modalGoalDesc">Desc</p>
+
+            <div class="reflection-section">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="completeCheckbox">
+                    Mark as complete
+                </label>
+
+                <textarea id="reflectionText" rows="4" placeholder="Write reflection..." class="hidden"></textarea>
+            </div>
+
+            <button id="saveReflectionBtn" class="btn save-btn hidden">Save Reflection</button>
+            <button id="editReflectionBtn" class="btn save-btn hidden">Edit Reflection</button>
+
+        </div>
+    </div>
+
+    <script th:src="@{/styles/js/goal-roadmap.js}"></script>
+
 </div>
-
-
-<script th:src="@{/styles/js/goal-roadmap.js}"></script>
 
 </body>
 </html>
