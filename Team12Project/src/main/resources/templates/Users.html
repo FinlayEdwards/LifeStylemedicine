@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registered Users</title>
+    <link rel="stylesheet" th:href="@{/styles/css/user-profile.css}">
+</head>
+<body>
+<h1>Registered Users</h1>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Email</th>
+    </tr>
+
+
+    <tr th:each="user : ${users}">
+        <td th:text="${user.id}"></td>
+        <td th:text="${user.username}"></td>
+        <td th:text="${user.email}"></td>
+        <td><a th:href="@{'/clinician/users/' + ${user.id}}">View Profile</a></td>
+        <td>
+            <a th:href="@{'/clinician/users/' + ${user.id} + '/download'}" class="download-btn">
+                Download Profile
+            </a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
+
+
+Implement registered users page showing ID, username, and email with profile view and PDF download actions
