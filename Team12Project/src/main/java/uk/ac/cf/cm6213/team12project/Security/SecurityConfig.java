@@ -19,6 +19,20 @@ import uk.ac.cf.cm6213.team12project.LoginAndRegistration.UserService;
 @EnableWebSecurity
 public class SecurityConfig {
 
+    private final CustomUserDetailsService customUserDetailsService;
+
+    @Autowired
+    public SecurityConfig(CustomUserDetailsService customUserDetailsService) {
+        this.customUserDetailsService = customUserDetailsService;
+    }
+
+    @Bean
+    public AuthenticationManager authenticationManager(HttpSecurity http) throws Exception {
+        AuthenticationManagerBuilder authBuilder = http.getSharedObject(AuthenticationManagerBuilder.class);
+        authBuilder.userDetailsService(customUserDetailsService).passwordEncoder(passwordEncoder());
+        return authBuilder.build();
+    }
+
     @Bean
     public org.springframework.security.crypto.password.PasswordEncoder passwordEncoder() {
         return new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder();
@@ -30,8 +44,8 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/login", "/register", "/styles/css/**", "/styles/js/**").permitAll()
-                        .requestMatchers("/profile", "/goal-roadmap", "/information").hasRole("PATIENT")
-                        .requestMatchers("/clinician/users", "/appointments/**").hasRole("CLINICIAN")
+                        .requestMatchers("/profile", "/", "/information").hasRole("PATIENT")
+                        .requestMatchers("/clinician/**", "/appointments/**").hasRole("CLINICIAN")
                         .anyRequest().authenticated()
                 )
 
@@ -45,7 +59,7 @@ public class SecurityConfig {
                             if (authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_CLINICIAN"))) {
                                 response.sendRedirect("/clinician/users");
                             } else {
-                                response.sendRedirect("/profile");
+                                response.sendRedirect("/");
                             }
                         })
                         .failureUrl("/login?error=true")
