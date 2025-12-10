@@ -35,30 +35,27 @@ public class RiskProfileServiceImpl implements RiskProfileService {
     @Override
     public RiskProfile getProfile() {
 
-        List<Answer> answers = answerRepository.findAll();
+        Authentication auth =  SecurityContextHolder.getContext().getAuthentication();
+        String username = auth.getName();
+        UserEntity user = userService.findByUsername(username);
 
+        List<Answer> answers = answerRepository.findByUserIdOrderByQuestionIdAsc(user.getId());
 
-        String fruitVegServings      = getLatestResponseForQuestion(answers, 1L);
-        String processedFoodsFreq    = getLatestResponseForQuestion(answers, 2L);
-        String exerciseFrequency     = getLatestResponseForQuestion(answers, 3L);
-        String limitedExercise       = getLatestResponseForQuestion(answers, 4L);
-        String sleepHours            = getLatestResponseForQuestion(answers, 5L);
-        String restedOnWaking        = getLatestResponseForQuestion(answers, 6L);
+        String gender      = getLatestResponseForQuestion(answers, 1L);
+        String age    = getLatestResponseForQuestion(answers, 2L);
+        String bmi     = getLatestResponseForQuestion(answers, 3L);
+        String healthConditions       = getLatestResponseForQuestion(answers, 4L);
+        String fruitVegServings            = getLatestResponseForQuestion(answers, 5L);
+        String sleepHours        = getLatestResponseForQuestion(answers, 6L);
         String stressFrequency       = getLatestResponseForQuestion(answers, 7L);
-        String relaxationPracticed   = getLatestResponseForQuestion(answers, 8L);
+        String exerciseFrequency   = getLatestResponseForQuestion(answers, 8L);
         String smokingStatus         = getLatestResponseForQuestion(answers, 9L);
-        String alcoholUnitsPerWeek   = getLatestResponseForQuestion(answers, 10L);
-        String feelSupported         = getLatestResponseForQuestion(answers, 11L);
-        String feelLonely            = getLatestResponseForQuestion(answers, 12L);
+        String alcoholUse   = getLatestResponseForQuestion(answers, 10L);
+        String goal         = getLatestResponseForQuestion(answers, 11L);
+        String goalReason = getLatestResponseForQuestion(answers, 12L);
         String lifestyleConfidence   = getLatestResponseForQuestion(answers, 13L);
         String readinessToChange     = getLatestResponseForQuestion(answers, 14L);
 
-
-
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        String username = auth.getName();
-
-        UserEntity user = userService.findByUsername(username);
 
         LocalDate today = taskService.getCurrentSimulatedDate();
 
@@ -71,21 +68,21 @@ public class RiskProfileServiceImpl implements RiskProfileService {
                 .orElse("No task scheduled for today.");
 
 
-        //name, address, email, phone still hardcoded for now
         return new RiskProfile(
+                gender,
+                age,
+                bmi,
+                healthConditions,
                 fruitVegServings,
-                processedFoodsFreq,
-                exerciseFrequency,
-                limitedExercise,
                 sleepHours,
-                restedOnWaking,
                 stressFrequency,
-                relaxationPracticed,
+                exerciseFrequency,
                 smokingStatus,
-                alcoholUnitsPerWeek,
-                feelSupported,
-                feelLonely,
+                alcoholUse,
+                goal,
+                goalReason,
                 lifestyleConfidence,
+                readinessToChange,
                 todaysTask
         );
     }
