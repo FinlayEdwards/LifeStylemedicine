@@ -1,66 +1,21 @@
-body {
-    font-family: Arial, sans-serif;
-    margin: 20px;
-    background: linear-gradient(to right, #f0f8ff, #e6f7ff);
+/* Profile Page Details */
+h1 { margin-bottom: 2rem; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+
+p strong {
+    color: var(--primary-dark);
+    display: inline-block;
+    width: 120px; /* Aligns labels */
 }
 
-
-h1 {
-    color: #2c3e50;
-    margin-bottom: 20px;
-    text-shadow: 1px 1px 2px #b0c4de;
+/* User List Table Actions */
+td a {
+    font-size: 0.9rem;
+    margin-right: 10px;
 }
-
-
-table {
-    width: 80px;
-    margin-top: 20px;
-    border-collapse: collapse;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-}
-
-
-th, td {
-    padding: 12px;
-    text-align: left;
-    border: 1px solid #ddd;
-}
-
-
-th {
-    background-color: #4CAF50;
-    color: white;
-}
-
-
-tr:hover {
-    background-color: #d1f0d1;
-}
-
-
-a {
-    color: #0066cc;
-    text-decoration: none;
-}
-
-
-a:hover {
-    text-decoration: underline;
-}
-
 
 .download-btn {
-    display: inline-block;
-    padding: 10px 15px;
-    background-color: #4CAF50;
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 5px;
-    margin-top: 20px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+    background-color: var(--accent-color);
 }
-
-
-.download-btn:hover {
-    background: #45a049;
-}
+.download-btn:hover { background-color: #00796b; }

@@ -1,168 +1,33 @@
+/* Progress Bar */
 #progressContainer {
-    width: 100%;
-    max-width: 600px;
-    height: 30px;
-    background-color: #e0e0e0;
-    border-radius: 15px;
-    overflow: hidden;
-    margin: 20px auto;
+    width: 100%; background-color: #e9ecef; border-radius: 10px;
+    margin: 20px 0; height: 10px; overflow: hidden;
 }
-
 #progressBar {
-    height: 100%;
-    width: 0%;
-    background-color: #3498db;
-    transition: width 0.25s ease;
+    height: 100%; width: 0%; background-color: var(--accent-color);
+    transition: width 0.4s ease;
 }
+#progressText { text-align: center; color: var(--text-muted); margin-bottom: 2rem; }
 
-#progressText {
-    text-align: center;
-    font-weight: bold;
-    margin-bottom: 15px;
-    color: #2c3e50;
-}
+/* Question Visibility */
+.question { display: none; }
+.question.active { display: block; animation: fadeIn 0.5s; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f9f9f9;
-    margin: 0;
-    padding: 20px;
-    color: #333;
-}
+/* Radio Options layout */
+.option { display: flex; align-items: center; margin-bottom: 10px; }
+.option input { width: auto; margin-right: 10px; margin-bottom: 0; }
 
-h1 {
-    text-align: center;
-    color: #2c3e50;
-    margin-bottom: 30px;
-}
-
-label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: bold;
-}
-
-.question {
-    display: none;
-}
-
-.question.active {
-    display: block;
-}
-
-form {
-    max-width: 600px;
-    margin: 0 auto;
-    background: #fff;
-    padding: 25px;
-    border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-}
-
-input[type="text"],
-input[type="number"] {
-    width:100%;
-    padding: 8px;
-    margin-bottom: 18px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-}
-button {
-    display: inline-block;
-    width: auto;
-    margin: 5px;
-    min-width: 120px;
-    background-color: #3498db;
-    padding: 12px;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-button.prev {
-    background-color: #f39c12;
-    color: #fff;
-}
-
-button.prev:hover {
-    background-color: #d35400;
-}
-
-button:hover {
-    background-color: #2980b9;
-}
-
-.option-group {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    margin-bottom: 20px;
-}
-
-.option-group input[type="radio"] {
-    display: none;
-}
-
-.option-box {
-    padding: 20px;
-    display: block;
-    font-size: 18px;
-    text-align: center;
-    font-weight: 600;
-    border: 2px solid #ccc;
-    border-radius: 8px;
-    background-color: #f4f4f4;
-    cursor: pointer;
-    transition:all 0.2s ease;
-}
-
-.option-box:hover {
-    background-color: #e0e0e0;
-    border-radius: 8px;
-}
-
-.option-group input[type="radio"]:checked + .option-box {
-    background-color: #3498db;
-    color: #fff;
-    border-color: #2980b9;
-}
-
+/* Overlay */
 #loading-Overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(255, 255, 255, 0.9);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    z-index: 9999;
-    text-align: center;
-    font-family: inherit;
-    padding: 1rem;
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255,255,255,0.95);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    z-index: 2000; text-align: center;
 }
-
-#loading-Overlay.hidden{
-    display: none;
-}
-
-#loading-Overlay p {
-    margin-top: 1rem;
-    font-size: 1.1rem;
-}
-
 .loader {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    border: 6px solid #ccc;
-    border-top-color: #4caf50;
-    animation: spin 1s linear infinite;
+    border: 5px solid #f3f3f3; border-top: 5px solid var(--primary-color);
+    border-radius: 50%; width: 50px; height: 50px;
+    animation: spin 1s linear infinite; margin-bottom: 1rem;
 }
-
-@keyframes spin {
-    to{
-        transform: rotate(360deg);
-    }
-}
+.hidden { display: none !important; }
