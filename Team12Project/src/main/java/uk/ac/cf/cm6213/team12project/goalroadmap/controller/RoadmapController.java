@@ -15,7 +15,9 @@ import uk.ac.cf.cm6213.team12project.goalroadmap.service.RoadmapVerification;
 import uk.ac.cf.cm6213.team12project.AiImplementation.taskGeneration.taskGenService;
 import uk.ac.cf.cm6213.team12project.AiImplementation.taskGeneration.task;
 import uk.ac.cf.cm6213.team12project.AiImplementation.taskGeneration.taskStatus;
+import uk.ac.cf.cm6213.team12project.streaks.StreaksService;
 
+import java.time.LocalDate;
 import java.util.*;
 
 @Controller
@@ -25,18 +27,21 @@ public class RoadmapController {
     private final UserService userService;
     private final taskGenService taskService;
     private final RoadmapVerification roadmapVerification;
+    private final StreaksService streaksService;
 
     public RoadmapController(
             ReflectionService reflectionService,
             UserService userService,
             taskGenService taskService,
-            RoadmapVerification roadmapVerification
+            RoadmapVerification roadmapVerification,
+            StreaksService streaksService
 
     ) {
         this.reflectionService = reflectionService;
         this.userService = userService;
         this.taskService = taskService;
         this.roadmapVerification = roadmapVerification;
+        this.streaksService = streaksService;
     }
 
     // Security Auth
@@ -54,6 +59,11 @@ public class RoadmapController {
         UserEntity user = userService.findByUsername(SecurityContextHolder.getContext().getAuthentication().getName());
 
         List<task> tasks = taskService.getTasksForUser(userId);
+
+        // Calculates new streak
+        LocalDate todayDate = taskService.getCurrentSimulatedDate();
+        int currentStreak = streaksService.calculateCurrentStreak(tasks, todayDate);
+
         List<List<task>> weeks = new ArrayList<>();
 
         for (int i = 0; i < tasks.size(); i += 7) {
@@ -65,6 +75,8 @@ public class RoadmapController {
         model.addAttribute("userId", userId);
         model.addAttribute("todayDate", taskService.getCurrentSimulatedDate());
         model.addAttribute("dateOffset", taskService.getDateOffset());
+
+        model.addAttribute("currentStreak", currentStreak);
 
         return "goal-roadmap";
     }
