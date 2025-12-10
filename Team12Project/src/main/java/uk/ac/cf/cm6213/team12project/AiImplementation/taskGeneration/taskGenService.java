@@ -1,8 +1,10 @@
-package uk.ac.cf.cm6213.team12project.AiImplementation.taskGeneration;
+package uk.ac.cf.cm6213.team12project.taskGeneration;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.genai.Client;
+import com.google.genai.types.GenerateContentConfig;
 import com.google.genai.types.GenerateContentResponse;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
@@ -14,7 +16,6 @@ import java.time.LocalDate;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
-import uk.ac.cf.cm6213.team12project.AiImplementation.DTOs.QuestionnaireDto;
 
 import static java.lang.Double.parseDouble;
 
@@ -82,7 +83,7 @@ public class taskGenService {
 
     }
 
-    private String buildPrompt(QuestionnaireDto userInfo) {
+    private String buildPrompt(taskGenInfo userInfo) {
         StringBuilder prompt = new StringBuilder();
         prompt.append("You are a clinician who helps people with lifestyle changes and you have experience as a fitness coach. Create a progressive exercise only plan for a patient.\n");
         prompt.append("Pateint Info:\n");
@@ -132,7 +133,7 @@ public class taskGenService {
 
     @Transactional
     public void setTasks(Long userId) {
-        QuestionnaireDto userInfo = getTaskGenInfo(userId);
+        taskGenInfo userInfo = getTaskGenInfo(userId);
 
         String prompt = buildPrompt(userInfo);
         List<generatedTask> generatedTasks = generateTasks(prompt);
@@ -192,13 +193,10 @@ public class taskGenService {
 
         for (task task : tasks) {
 
-            // Skip tasks that are in the future
             if (task.getTaskDate().isAfter(today)) {
                 continue;
             }
 
-            // If the day has passed and the task was never completed,
-            // set it to "incomplete"
             if ((task.getStatus() == taskStatus.Pending) &&
                     task.getTaskDate().isBefore(today)) {
 
@@ -208,7 +206,7 @@ public class taskGenService {
         }
     }
 
-    private QuestionnaireDto getTaskGenInfo(Long userId) {
+    private taskGenInfo getTaskGenInfo(Long userId) {
         List<Answer> answers = answerRepository.findByUserIdOrderByQuestionIdAsc(userId);
 
         Map<Long, String> byQuestionId = answers.stream()
@@ -218,7 +216,9 @@ public class taskGenService {
                         (a, b) -> a
                 ));
 
-        QuestionnaireDto taskGenInfo = new QuestionnaireDto();
+        validateQuestionnaireAnswers(byQuestionId);
+
+        taskGenInfo taskGenInfo = new taskGenInfo();
 
         taskGenInfo.setGender(byQuestionId.get(1L));
         taskGenInfo.setAge(Integer.parseInt(byQuestionId.get(2L)));
@@ -233,5 +233,51 @@ public class taskGenService {
         taskGenInfo.setDuration(42);
 
         return taskGenInfo;
+    }
+
+
+    private void validateQuestionnaireAnswers(Map<Long, String> byQuestionId) {
+        if (!byQuestionId.containsKey(1L) ||
+                !byQuestionId.containsKey(2L) ||
+                !byQuestionId.containsKey(3L) ||
+                !byQuestionId.containsKey(4L) ||
+                !byQuestionId.containsKey(8L) ||
+                !byQuestionId.containsKey(11L) ||
+                !byQuestionId.containsKey(12L) ||
+                !byQuestionId.containsKey(13L)) {
+            throw new InvalidQuestionnaireData("Missing questionnaire answers!");
+        }
+
+        String gender = byQuestionId.get(1L);
+        if (gender == null || gender.trim().isEmpty()) {
+            throw new InvalidQuestionnaireData("Gender can not be empty.");
+        }
+
+        try {
+            int age = Integer.parseInt(byQuestionId.get(2L));
+            if (age < 16 || age > 150) {
+                throw new InvalidQuestionnaireData("Age must be between 16 and 150.");
+            }
+        } catch (NumberFormatException e) {
+            throw new InvalidQuestionnaireData("Age must be a valid number.");
+        }
+
+        try {
+            double bmi = Double.parseDouble(byQuestionId.get(3L));
+            if (bmi < 10.0 || bmi > 60.0) {
+                throw new InvalidQuestionnaireData("BMI must be between 10 and 80.");
+            }
+        } catch (NumberFormatException e) {
+            throw new InvalidQuestionnaireData("BMI must be a valid number between 10 and 80.");
+        }
+
+        try {
+            int confidence = Integer.parseInt(byQuestionId.get(13L));
+            if (confidence < 1 || confidence > 10) {
+                throw new InvalidQuestionnaireData("Confidence must be between 1 and 10.");
+            }
+        } catch (NumberFormatException e) {
+            throw new InvalidQuestionnaireData("Confidence must be a valid number between 1 and 10.");
+        }
     }
 }

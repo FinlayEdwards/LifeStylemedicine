@@ -2,17 +2,35 @@
 
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
-<div th:fragment="navbar">
-    <nav class="navbar">
-        <ul>
-            <li><a th:href="@{/profile}">Profile</a></li>
-            <li><a th:href="@{/information}">Information</a></li>
-            <li><a th:href="@{/goal-roadmap}">Goal Roadmap</a></li>
+
+<div th:fragment="navbar(activePage)">
+
+    <button class="navbar-toggle" type="button" onclick="toggleNavbar()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <link th:href="@{/styles/css/navbar.css}" rel="stylesheet">
+
+    <nav class="navbar" id="sidebar">
+        <ul class="nav-left">
+            <li th:classappend="${activePage} == 'profile' ? ' active'"><a th:href="@{/profile}">Profile</a></li>
+            <li th:classappend="${activePage} == 'information' ? ' active'"><a th:href="@{/infoSearch}">Information</a></li>
+            <li th:classappend="${activePage} == 'goal-roadmap' ? ' active'"><a th:href="@{/}">Goal Roadmap</a></li>
+            <li th:classappend="${activePage} == 'appointments' ? ' active'"><a th:href="@{/appointments}">Appointments</a></li>
+            <li th:classappend="${activePage} == 'patient-profiles' ? ' active'"><a th:href="@{/patient-profiles}">Patient Profiles</a></li>
         </ul>
-        <ul>
+        <ul class="nav-right">
             <li><a th:href="@{/logout}">Logout</a></li>
         </ul>
     </nav>
+
+    <script>
+        function toggleNavbar(){
+            document.body.classList.toggle('sidebar-collapsed');
+        }
+    </script>
 </div>
 </body>
 </html>

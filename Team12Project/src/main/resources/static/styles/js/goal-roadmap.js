@@ -1,12 +1,9 @@
 const reflectionModal = document.getElementById("reflectionModal");
-
 const closeReflectionModal = document.getElementById("closeReflectionModal");
 const saveReflectionBtn = document.getElementById("saveReflectionBtn");
 const editReflectionBtn = document.getElementById("editReflectionBtn");
-
 const completeCheckbox = document.getElementById("completeCheckbox");
 const reflectionText = document.getElementById("reflectionText");
-
 const modalTitle = document.getElementById("modalTitle");
 const modalGoalDesc = document.getElementById("modalGoalDesc");
 
@@ -18,31 +15,22 @@ let hasReflection = false;
 
 document.querySelectorAll(".roadmap-cell").forEach(cell => {
     cell.addEventListener("click", async () => {
+
+        if (cell.classList.contains("cell-future")) return;
+
         const title = cell.dataset.taskTitle;
         modalTitle.innerText = title;
-
-        const description = cell.dataset.taskDesc;
-        modalGoalDesc.innerText = description;
-        if (
-            cell.classList.contains("cell-past-incomplete") ||
-            cell.classList.contains("cell-future")
-        ) {
-            return;
-        }
+        modalGoalDesc.innerText = cell.dataset.taskDesc;
 
         activeCell = cell;
         activeTaskId = cell.dataset.taskId;
 
-        modalGoalDesc.textContent = cell.dataset.taskDesc;
-
         reflectionText.classList.add("hidden");
         saveReflectionBtn.classList.add("hidden");
         editReflectionBtn.classList.add("hidden");
+        completeCheckbox.parentElement.style.display = "flex";
         reflectionText.disabled = true;
         hasReflection = false;
-
-
-        completeCheckbox.checked = cell.classList.contains("cell-complete");
 
         const response = await fetch(`/api/reflections/task/${activeTaskId}`);
         if (response.ok) {
@@ -50,20 +38,35 @@ document.querySelectorAll(".roadmap-cell").forEach(cell => {
             if (data.exists) {
                 hasReflection = true;
                 reflectionText.value = data.content;
-                reflectionText.classList.remove("hidden");
-
-                editReflectionBtn.classList.remove("hidden");
             } else {
                 reflectionText.value = "";
             }
         }
 
+        const isMissed = cell.classList.contains("cell-past-incomplete");
+        if (isMissed) {
+            completeCheckbox.parentElement.style.display = "none";
+            reflectionText.classList.remove("hidden");
+            reflectionText.disabled = false;
+
+            if (hasReflection) {
+                editReflectionBtn.classList.remove("hidden");
+            } else {
+                saveReflectionBtn.classList.remove("hidden");
+            }
+
+            reflectionModal.style.display = "block";
+            return;
+        }
+
+        completeCheckbox.checked = cell.classList.contains("cell-complete");
         if (completeCheckbox.checked) {
             reflectionText.classList.remove("hidden");
-
             if (!hasReflection) {
                 reflectionText.disabled = false;
                 saveReflectionBtn.classList.remove("hidden");
+            } else {
+                editReflectionBtn.classList.remove("hidden");
             }
         }
 
@@ -92,7 +95,6 @@ completeCheckbox.addEventListener("change", async () => {
 
     if (isComplete) {
         activeCell.classList.add("cell-complete");
-
         reflectionText.classList.remove("hidden");
 
         if (!hasReflection) {
@@ -102,13 +104,11 @@ completeCheckbox.addEventListener("change", async () => {
 
     } else {
         activeCell.classList.add("cell-today");
-
         reflectionText.classList.add("hidden");
         saveReflectionBtn.classList.add("hidden");
         editReflectionBtn.classList.add("hidden");
     }
 });
-
 
 editReflectionBtn.onclick = () => {
     reflectionText.disabled = false;
@@ -118,7 +118,7 @@ editReflectionBtn.onclick = () => {
 
 saveReflectionBtn.onclick = async () => {
     const content = reflectionText.value.trim();
-    if (!content) return alert("Please write something");
+    if (!content) return;
 
     await fetch("/api/reflections/save", {
         method: "POST",
@@ -138,12 +138,11 @@ saveReflectionBtn.onclick = async () => {
     reflectionModal.style.display = "none";
 };
 
-
 closeReflectionModal.onclick = () => reflectionModal.style.display = "none";
+
 window.onclick = (e) => {
     if (e.target === reflectionModal) reflectionModal.style.display = "none";
 };
-
 
 const nextBtn = document.getElementById("nextDayBtn");
 const prevBtn = document.getElementById("prevDayBtn");
