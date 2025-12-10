@@ -216,6 +216,8 @@ public class taskGenService {
                         (a, b) -> a
                 ));
 
+        validateQuestionnaireAnswers(byQuestionId);
+
         taskGenInfo taskGenInfo = new taskGenInfo();
 
         taskGenInfo.setGender(byQuestionId.get(1L));
@@ -231,5 +233,51 @@ public class taskGenService {
         taskGenInfo.setDuration(42);
 
         return taskGenInfo;
+    }
+
+
+    private void validateQuestionnaireAnswers(Map<Long, String> byQuestionId) {
+        if (!byQuestionId.containsKey(1L) ||
+                !byQuestionId.containsKey(2L) ||
+                !byQuestionId.containsKey(3L) ||
+                !byQuestionId.containsKey(4L) ||
+                !byQuestionId.containsKey(8L) ||
+                !byQuestionId.containsKey(11L) ||
+                !byQuestionId.containsKey(12L) ||
+                !byQuestionId.containsKey(13L)) {
+            throw new InvalidQuestionnaireData("Missing questionnaire answers!");
+        }
+
+        String gender = byQuestionId.get(1L);
+        if (gender == null || gender.trim().isEmpty()) {
+            throw new InvalidQuestionnaireData("Gender can not be empty.");
+        }
+
+        try {
+            int age = Integer.parseInt(byQuestionId.get(2L));
+            if (age < 16 || age > 150) {
+                throw new InvalidQuestionnaireData("Age must be between 16 and 150.");
+            }
+        } catch (NumberFormatException e) {
+            throw new InvalidQuestionnaireData("Age must be a valid number.");
+        }
+
+        try {
+            double bmi = Double.parseDouble(byQuestionId.get(3L));
+            if (bmi < 10.0 || bmi > 60.0) {
+                throw new InvalidQuestionnaireData("BMI must be between 10 and 80.");
+            }
+        } catch (NumberFormatException e) {
+            throw new InvalidQuestionnaireData("BMI must be a valid number between 10 and 80.");
+        }
+
+        try {
+            int confidence = Integer.parseInt(byQuestionId.get(13L));
+            if (confidence < 1 || confidence > 10) {
+                throw new InvalidQuestionnaireData("Confidence must be between 1 and 10.");
+            }
+        } catch (NumberFormatException e) {
+            throw new InvalidQuestionnaireData("Confidence must be a valid number between 1 and 10.");
+        }
     }
 }
