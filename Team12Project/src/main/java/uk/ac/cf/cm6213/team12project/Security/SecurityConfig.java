@@ -19,41 +19,40 @@ import uk.ac.cf.cm6213.team12project.LoginAndRegistration.UserService;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    private CustomUserDetailsService customUserDetailsService;
-
-    @Autowired
-    public SecurityConfig(CustomUserDetailsService customUserDetailsService) {
-        this.customUserDetailsService = customUserDetailsService;
-    }
-
     @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
+    public org.springframework.security.crypto.password.PasswordEncoder passwordEncoder() {
+        return new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder();
     }
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-            .csrf(csrf -> csrf.disable())
-            .authorizeHttpRequests(auth -> auth
-                    .requestMatchers("/login", "/register", "/register/**", "/questionnaire", "/styles/**", "/auth/**", "/fragments/**").permitAll()
-                    .anyRequest().authenticated()
-            )
+                .csrf(csrf -> csrf.disable())
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/login", "/register", "/styles/css/**", "/styles/js/**").permitAll()
+                        .requestMatchers("/profile", "/goal-roadmap", "/information").hasRole("PATIENT")
+                        .requestMatchers("/clinician/users", "/appointments/**").hasRole("CLINICIAN")
+                        .anyRequest().authenticated()
+                )
+
                 .formLogin(formLogin -> formLogin
                         .loginPage("/login")
-                        .defaultSuccessUrl("/")
-                        .loginProcessingUrl("/login")
+                        .successHandler((request, response, authentication) -> {
+                            authentication.getAuthorities().forEach(a ->
+                                    System.out.println("Authority: " + a.getAuthority()));
+
+                            var authorities = authentication.getAuthorities();
+                            if (authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_CLINICIAN"))) {
+                                response.sendRedirect("/clinician/users");
+                            } else {
+                                response.sendRedirect("/profile");
+                            }
+                        })
                         .failureUrl("/login?error=true")
                         .permitAll()
-                ).logout(logout -> logout.logoutUrl("/logout").permitAll()
-                );
+                )
+                .logout(logout -> logout.logoutUrl("/logout").permitAll());
+
         return http.build();
-
     }
-
-    public void configure(AuthenticationManagerBuilder builder) throws Exception {
-        builder.userDetailsService(customUserDetailsService).passwordEncoder(passwordEncoder());
-
-    }
-
 }
