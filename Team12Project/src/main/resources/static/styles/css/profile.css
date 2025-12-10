@@ -94,3 +94,10 @@ body {
     font-size: 14px;
     line-height: 1.5;
 }
+
+.profile-picture img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
