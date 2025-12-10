@@ -147,7 +147,7 @@ header h1 {
 .cell-past-incomplete {
     background: #ffe1e1 !important;
     border-color: #ff8b8b !important;
-    cursor: not-allowed !important;
+    cursor: pointer;
     opacity: 0.8;
 }
 
