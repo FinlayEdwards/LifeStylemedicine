@@ -2,137 +2,112 @@ package uk.ac.cf.cm6213.team12project.riskprofile;
 
 public class RiskProfile {
 
-    private String name;
-    private String address;
-    private String email;
-    private String phone;
-
+    private String gender;
+    private String age;
+    private String bmi;
+    private String healthConditions;
     private String fruitVegServings;
-    private String processedFoodsFrequency;
-    private String exerciseFrequency;
-    private String limitedInExercise;
     private String sleepHours;
-    private String restedOnWaking;
     private String stressFrequency;
-    private String relaxationPractised;
+    private String exerciseFrequency;
     private String smokingStatus;
-    private String alcoholUnitsPerWeek;
-    private String feelSupported;
-    private String feelLonely;
-    private String lifestyleConfidence;
-
+    private String alcoholUse;
     private String goal;
+    private String goalReason;
+    private String lifestyleConfidence;
+    private String readinessToChange;
+    private String todaysTask;
 
-    public RiskProfile(String name,
-                       String address,
-                       String email,
-                       String phone,
-                       String fruitVegServings,
-                       String processedFoodsFrequency,
-                       String exerciseFrequency,
-                       String limitedInExercise,
-                       String sleepHours,
-                       String restedOnWaking,
-                       String stressFrequency,
-                       String relaxationPracticed,
-                       String smokingStatus,
-                       String alcoholUnitsPerWeek,
-                       String feelSupported,
-                       String feelLonely,
-                       String lifestyleConfidence,
-                       String goal) {
-        this.name = name;
-        this.address = address;
-        this.email = email;
-        this.phone = phone;
+    public RiskProfile(
+            String gender,
+            String age,
+            String bmi,
+            String healthConditions,
+            String fruitVegServings,
+            String sleepHours,
+            String stressFrequency,
+            String exerciseFrequency,
+            String smokingStatus,
+            String alcoholUse,
+            String goal,
+            String goalReason,
+            String lifestyleConfidence,
+            String readinessToChange,
+            String todaysTask) {
 
+        this.gender = gender;
+        this.age = age;
+        this.bmi = bmi;
+        this.healthConditions = healthConditions;
         this.fruitVegServings = fruitVegServings;
-        this.processedFoodsFrequency = processedFoodsFrequency;
-        this.exerciseFrequency = exerciseFrequency;
-        this.limitedInExercise = limitedInExercise;
         this.sleepHours = sleepHours;
-        this.restedOnWaking = restedOnWaking;
         this.stressFrequency = stressFrequency;
-        this.relaxationPractised = relaxationPracticed;
+        this.exerciseFrequency = exerciseFrequency;
         this.smokingStatus = smokingStatus;
-        this.alcoholUnitsPerWeek = alcoholUnitsPerWeek;
-        this.feelSupported = feelSupported;
-        this.feelLonely = feelLonely;
-        this.lifestyleConfidence = lifestyleConfidence;
+        this.alcoholUse = alcoholUse;
         this.goal = goal;
+        this.goalReason = goalReason;
+        this.lifestyleConfidence = lifestyleConfidence;
+        this.readinessToChange = readinessToChange;
+        this.todaysTask = todaysTask;
     }
 
-    public String getName() {
-        return name;
+
+    public String getGender() {
+        return gender;
     }
 
-    public String getAddress() {
-        return address;
+    public String getAge() {
+        return age;
     }
 
-    public String getEmail() {
-        return email;
+    public String getBmi() {
+        return bmi;
     }
 
-    public String getPhone() {
-        return phone;
+    public String getHealthConditions() {
+        return healthConditions;
     }
 
     public String getFruitVegServings() {
         return fruitVegServings;
     }
 
-    public String getProcessedFoodsFrequency() {
-        return processedFoodsFrequency;
-    }
-
-    public String getExerciseFrequency() {
-        return exerciseFrequency;
-    }
-
-    public String getLimitedInExercise() {
-        return limitedInExercise;
-    }
-
     public String getSleepHours() {
         return sleepHours;
-    }
-
-    public String getRestedOnWaking() {
-        return restedOnWaking;
     }
 
     public String getStressFrequency() {
         return stressFrequency;
     }
 
-    public String getRelaxationPracticed() {
-        return relaxationPractised;
+    public String getExerciseFrequency() {
+        return exerciseFrequency;
     }
 
     public String getSmokingStatus() {
         return smokingStatus;
     }
 
-    public String getAlcoholUnitsPerWeek() {
-        return alcoholUnitsPerWeek;
+    public String getAlcoholUse() {
+        return alcoholUse;
     }
 
-    public String getFeelSupported() {
-        return feelSupported;
+    public String getGoal() {
+        return goal;
     }
 
-    public String getFeelLonely() {
-        return feelLonely;
+    public String getGoalReason() {
+        return goalReason;
     }
 
     public String getLifestyleConfidence() {
         return lifestyleConfidence;
     }
 
-    public String getGoal() {
-        return goal;
-    }
+    public String getReadinessToChange() { return readinessToChange; }
+
+    public String getTodaysTask() { return todaysTask; }
 
 
 }
