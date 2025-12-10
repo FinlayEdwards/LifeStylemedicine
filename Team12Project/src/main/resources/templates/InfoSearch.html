@@ -6,70 +6,64 @@
     <link th:href="@{/styles/css/InfoPageStyle.css}" rel="stylesheet">
 </head>
 <body>
-<div th:replace="fragments/navbar :: navbar('information')"></div>
+<div class="container">
+    <header>
+        <h1 th:text="'Hello ' + ${user.username} + '!'"></h1>
+        <p class="welcome-message">
+            Welcome to your personalised fitness info page. Since you are aiming for a marathon, we have curated trusted resources to get you there safely.
+        </p>
+    </header>
 
-<div class="main-content">
+    <section class="info-section">
+        <h2>Your Fitness Foundations</h2>
+        <ul>
+            <li>🏃 <strong>Pacing:</strong> As a beginner, start slow. If you can't hold a conversation while running, slow down.</li>
+            <li>🫁 <strong>Asthma Safety:</strong> Always carry your inhaler. Cold air can be a trigger—consider a buff/scarf over your mouth in winter.</li>
+            <li>💤 <strong>Recovery:</strong> Sleep is when your muscles actually grow. Don't skip it!</li>
+        </ul>
+    </section>
 
-    <div class="container">
-        <header>
-            <h1 th:text="'Hello ' + ${user.username} + '!'"></h1>
-            <p class="welcome-message">
-                Welcome to your personalised fitness info page. Since you are aiming for a marathon, we have curated trusted resources to get you there safely.
-            </p>
-        </header>
+    <section class="info-section">
+        <h2>Pro Tip: Good Running Form</h2>
+        <p>Since you are just starting, focusing on form now will prevent shin splints and knee pain later.</p>
 
-        <section class="info-section">
-            <h2>Your Fitness Foundations</h2>
-            <ul>
-                <li>🏃 <strong>Pacing:</strong> As a beginner, start slow. If you can't hold a conversation while running, slow down.</li>
-                <li>🫁 <strong>Asthma Safety:</strong> Always carry your inhaler. Cold air can be a trigger—consider a buff/scarf over your mouth in winter.</li>
-                <li>💤 <strong>Recovery:</strong> Sleep is when your muscles actually grow. Don't skip it!</li>
-            </ul>
-        </section>
+        <div class="visual-guide">
 
-        <section class="info-section">
-            <h2>Pro Tip: Good Running Form</h2>
-            <p>Since you are just starting, focusing on form now will prevent shin splints and knee pain later.</p>
+            <img th:src="@{/IMGs/licensed-image.jpeg}"  alt="A descriptive name for the image" width="400" height="250">
 
-            <div class="visual-guide">
+            <p class="caption">Key focus: Keep your head up and land on your mid-foot, not your heels.</p>
+        </div>
+    </section>
 
-                <img th:src="@{/IMGs/licensed-image.jpeg}"  alt="A descriptive name for the image" width="400" height="250">
+    <section class="resource-section">
+        <h2>Trusted Resources (NHS & UK Health)</h2>
+        <div class="resource-grid">
 
-                <p class="caption">Key focus: Keep your head up and land on your mid-foot, not your heels.</p>
-            </div>
-        </section>
+            <a href="https://www.nhs.uk/live-well/exercise/get-running-with-couch-to-5k/" target="_blank" class="resource-card">
+                <h3>NHS Couch to 5K</h3>
+                <p>The absolute best start for beginners. It builds you up gradually over 9 weeks.</p>
+                <span class="link-text">Visit NHS Site &rarr;</span>
+            </a>
 
-        <section class="resource-section">
-            <h2>Trusted Resources (NHS & UK Health)</h2>
-            <div class="resource-grid">
+            <a href="https://www.asthmaandlung.org.uk/living-with-asthma/keeping-active" target="_blank" class="resource-card">
+                <h3>Asthma & Lung UK: Active Living</h3>
+                <p>Official advice on managing asthma symptoms while training for endurance.</p>
+                <span class="link-text">Read Safety Guide &rarr;</span>
+            </a>
 
-                <a href="https://www.nhs.uk/live-well/exercise/get-running-with-couch-to-5k/" target="_blank" class="resource-card">
-                    <h3>NHS Couch to 5K</h3>
-                    <p>The absolute best start for beginners. It builds you up gradually over 9 weeks.</p>
-                    <span class="link-text">Visit NHS Site &rarr;</span>
-                </a>
+            <a href="https://www.bhf.org.uk/how-you-can-help/events/training-zone/running-training-zone/marathon-training-schedule-beginners" target="_blank" class="resource-card">
+                <h3>BHF Marathon Guide</h3>
+                <p>A trusted beginner's schedule from the British Heart Foundation.</p>
+                <span class="link-text">View Schedule &rarr;</span>
+            </a>
 
-                <a href="https://www.asthmaandlung.org.uk/living-with-asthma/keeping-active" target="_blank" class="resource-card">
-                    <h3>Asthma & Lung UK: Active Living</h3>
-                    <p>Official advice on managing asthma symptoms while training for endurance.</p>
-                    <span class="link-text">Read Safety Guide &rarr;</span>
-                </a>
+        </div>
+    </section>
 
-                <a href="https://www.bhf.org.uk/how-you-can-help/events/training-zone/running-training-zone/marathon-training-schedule-beginners" target="_blank" class="resource-card">
-                    <h3>BHF Marathon Guide</h3>
-                    <p>A trusted beginner's schedule from the British Heart Foundation.</p>
-                    <span class="link-text">View Schedule &rarr;</span>
-                </a>
-
-            </div>
-        </section>
-
-        <footer>
-            <p>Powered by NHS, Asthma + Lung UK & British Heart Foundation resources.</p>
-            <p><em>Always consult your GP before starting a new intense exercise regime.</em></p>
-        </footer>
-    </div>
+    <footer>
+        <p>Powered by NHS, Asthma + Lung UK & British Heart Foundation resources.</p>
+        <p><em>Always consult your GP before starting a new intense exercise regime.</em></p>
+    </footer>
 </div>
-
 </body>
 </html>
