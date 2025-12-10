@@ -21,7 +21,7 @@ public class RiskProfile {
     private String feelLonely;
     private String lifestyleConfidence;
 
-    private String goal;
+    private String todaysTask;
 
     public RiskProfile(String name,
                        String address,
@@ -40,7 +40,7 @@ public class RiskProfile {
                        String feelSupported,
                        String feelLonely,
                        String lifestyleConfidence,
-                       String goal) {
+                       String todaysTask) {
         this.name = name;
         this.address = address;
         this.email = email;
@@ -59,7 +59,7 @@ public class RiskProfile {
         this.feelSupported = feelSupported;
         this.feelLonely = feelLonely;
         this.lifestyleConfidence = lifestyleConfidence;
-        this.goal = goal;
+        this.todaysTask = todaysTask;
     }
 
     public String getName() {
@@ -130,9 +130,7 @@ public class RiskProfile {
         return lifestyleConfidence;
     }
 
-    public String getGoal() {
-        return goal;
-    }
+    public String getTodaysTask() { return todaysTask; }
 
 
 }
