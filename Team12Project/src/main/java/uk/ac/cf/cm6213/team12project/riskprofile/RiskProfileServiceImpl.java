@@ -7,11 +7,12 @@ import uk.ac.cf.cm6213.team12project.LoginAndRegistration.UserService;
 import uk.ac.cf.cm6213.team12project.questionnaire.Answer;
 import uk.ac.cf.cm6213.team12project.questionnaire.AnswerRepository;
 
-import uk.ac.cf.cm6213.team12project.taskGeneration.taskGenService;
-import uk.ac.cf.cm6213.team12project.taskGeneration.task;
+import uk.ac.cf.cm6213.team12project.AiImplementation.taskGeneration.taskGenService;
+import uk.ac.cf.cm6213.team12project.AiImplementation.taskGeneration.task;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;

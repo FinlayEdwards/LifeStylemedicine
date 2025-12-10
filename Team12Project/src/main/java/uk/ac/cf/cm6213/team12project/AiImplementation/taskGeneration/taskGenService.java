@@ -1,4 +1,4 @@
-package uk.ac.cf.cm6213.team12project.taskGeneration;
+package uk.ac.cf.cm6213.team12project.AiImplementation.taskGeneration;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -10,6 +10,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import uk.ac.cf.cm6213.team12project.questionnaire.Answer;
 import uk.ac.cf.cm6213.team12project.questionnaire.AnswerRepository;
+import uk.ac.cf.cm6213.team12project.AiImplementation.DTOs.QuestionnaireDto;
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -83,7 +84,7 @@ public class taskGenService {
 
     }
 
-    private String buildPrompt(taskGenInfo userInfo) {
+    private String buildPrompt(QuestionnaireDto userInfo) {
         StringBuilder prompt = new StringBuilder();
         prompt.append("You are a clinician who helps people with lifestyle changes and you have experience as a fitness coach. Create a progressive exercise only plan for a patient.\n");
         prompt.append("Pateint Info:\n");
@@ -133,7 +134,7 @@ public class taskGenService {
 
     @Transactional
     public void setTasks(Long userId) {
-        taskGenInfo userInfo = getTaskGenInfo(userId);
+        QuestionnaireDto userInfo = getTaskGenInfo(userId);
 
         String prompt = buildPrompt(userInfo);
         List<generatedTask> generatedTasks = generateTasks(prompt);
@@ -206,7 +207,7 @@ public class taskGenService {
         }
     }
 
-    private taskGenInfo getTaskGenInfo(Long userId) {
+    private QuestionnaireDto getTaskGenInfo(Long userId) {
         List<Answer> answers = answerRepository.findByUserIdOrderByQuestionIdAsc(userId);
 
         Map<Long, String> byQuestionId = answers.stream()
@@ -218,7 +219,7 @@ public class taskGenService {
 
         validateQuestionnaireAnswers(byQuestionId);
 
-        taskGenInfo taskGenInfo = new taskGenInfo();
+        QuestionnaireDto taskGenInfo = new QuestionnaireDto();
 
         taskGenInfo.setGender(byQuestionId.get(1L));
         taskGenInfo.setAge(Integer.parseInt(byQuestionId.get(2L)));

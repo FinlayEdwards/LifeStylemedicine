@@ -12,9 +12,9 @@ import uk.ac.cf.cm6213.team12project.LoginAndRegistration.UserService;
 import uk.ac.cf.cm6213.team12project.goalroadmap.service.ReflectionInst;
 import uk.ac.cf.cm6213.team12project.goalroadmap.service.ReflectionService;
 import uk.ac.cf.cm6213.team12project.goalroadmap.service.RoadmapVerification;
-import uk.ac.cf.cm6213.team12project.taskGeneration.task;
-import uk.ac.cf.cm6213.team12project.taskGeneration.taskGenService;
-import uk.ac.cf.cm6213.team12project.taskGeneration.taskStatus;
+import uk.ac.cf.cm6213.team12project.AiImplementation.taskGeneration.taskGenService;
+import uk.ac.cf.cm6213.team12project.AiImplementation.taskGeneration.task;
+import uk.ac.cf.cm6213.team12project.AiImplementation.taskGeneration.taskStatus;
 
 import java.util.*;
 
