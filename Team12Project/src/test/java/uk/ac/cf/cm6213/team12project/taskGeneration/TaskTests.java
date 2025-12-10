@@ -1,4 +1,4 @@
-package uk.ac.cf.cm6213.team12project.taskGeneration;
+package uk.ac.cf.cm6213.team12project.AiImplementation.taskGeneration;
 
 import org.junit.jupiter.api.Test;
 

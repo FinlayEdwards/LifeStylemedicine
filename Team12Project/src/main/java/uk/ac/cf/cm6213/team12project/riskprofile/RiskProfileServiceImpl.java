@@ -88,7 +88,7 @@ public class RiskProfileServiceImpl implements RiskProfileService {
         );
     }
 
-    private String getLatestResponseForQuestion(List<Answer> answers, Long questionId) {
+    public String getLatestResponseForQuestion(List<Answer> answers, Long questionId) {
         String latestResponse = "No response recorded";
         LocalDateTime latestDate = null;
 
