@@ -7,6 +7,13 @@
     <link rel="stylesheet" href="/styles/css/navbar.css">
 </head>
 <body>
+
+<div id="loading-Overlay" class="hidden">
+    <div class="loader"></div>
+    <p>Generating your account and creating your personalised exercise plan!<br>
+    This can take a few seconds so please be patient and do not close or refresh the page!</p>
+</div>
+
 <h1>Health Questionnaire</h1>
 
 <div id="progressContainer">
@@ -132,6 +139,10 @@
         const questions = document.querySelectorAll(".question");
         const progressBar = document.getElementById("progressBar");
         const progressText = document.getElementById("progressText");
+        const form = document.getElementById("questionnaireForm");
+        const loadingOverlay = document.getElementById("loading-Overlay");
+
+        let isSubmitting = false;
 
         function nextQuestion() {
             questions[current].classList.remove("active");
@@ -161,8 +172,28 @@
 
         updateProgress();
 
-        document.getElementById("questionnaireForm").addEventListener("submit", async function (event) {
+        function showLoading(){
+            loadingOverlay.classList.remove("hidden")
+
+            form.querySelectorAll("input, button").forEach(el => {
+                el.disabled = true;
+            });
+        }
+
+        function hideLoading() {
+            loadingOverlay.classList.add("hidden");
+            form.querySelectorAll("input, button").forEach(el => {
+                el.disabled = false;
+            });
+        }
+
+        form.addEventListener("submit", async function (event) {
             event.preventDefault();
+
+            if(isSubmitting){
+                return;
+            }
+            isSubmitting = true;
 
             const formData = new FormData(event.target);
             const answers = [];
@@ -170,6 +201,8 @@
             for (let [questionId, response] of formData.entries()) {
                 answers.push({questionId: parseInt(questionId, 10), response: response});
             }
+
+            showLoading();
 
             try {
                 const res = await fetch("/register/questionnaire", {
@@ -187,6 +220,8 @@
             } catch (err) {
                 console.error(err);
                 alert("Failed to submit answers: " + err.message);
+                hideLoading();
+                isSubmitting = false;
             }
         });
 </script>
