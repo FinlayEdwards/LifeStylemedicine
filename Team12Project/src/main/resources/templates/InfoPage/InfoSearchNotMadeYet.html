@@ -100,51 +100,6 @@
                 alert("An error occurred during generation. Please check the console for details.");
             });
     });
-</script><script>
-    document.getElementById('genButton').addEventListener('click', function() {
-        const button = this;
-
-        // 1. Add loading state styling
-        button.classList.add('loading');
-
-        // --- CSRF Token Setup (same as before) ---
-        const csrfToken = document.querySelector('meta[name="_csrf"]')?.content;
-        const csrfHeader = document.querySelector('meta[name="_csrf_header"]')?.content;
-
-        const headers = {
-            'Content-Type': 'application/x-www-form-urlencoded'
-        };
-        if (csrfToken && csrfHeader) {
-            headers[csrfHeader] = csrfToken;
-        }
-        // ------------------------------------------
-
-        // 2. Call the Spring Boot Endpoint
-        fetch('/infoSearchGen', {
-            method: 'POST',
-            headers: headers,
-            // crucial option: 'manual' stops fetch from automatically following redirects,
-            // but we need to ensure the browser follows the redirect to the new page.
-            // By omitting the 'redirect' option, the default behaviour will be to follow.
-        })
-            .then(response => {
-                if (response.ok || response.redirected) {
-                    // The server processing is complete. The browser automatically follows
-                    // the redirect to '/infoSearch'. No more client-side work needed here.
-                    // The loading state will be reset when the new page loads.
-                    console.log("Processing complete. Redirecting...");
-                } else {
-                    // Handle non-successful status codes before redirect (e.g., 400, 500)
-                    throw new Error(`Server returned status: ${response.status}`);
-                }
-            })
-            .catch(error => {
-                console.error('Error during generation:', error);
-                // 3. Error: Remove loading state so user can try again
-                button.classList.remove('loading');
-                alert("An error occurred during generation. Please check the console for details.");
-            });
-    });
 </script>
 </body>
 </html>
