@@ -15,7 +15,7 @@ public class InfoPageInfo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String title;
+    private Long userId;
 
     @Column(columnDefinition = "TEXT")
     private String htmlContent;
