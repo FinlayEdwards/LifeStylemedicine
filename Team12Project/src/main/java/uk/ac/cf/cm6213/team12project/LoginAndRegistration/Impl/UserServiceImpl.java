@@ -10,9 +10,9 @@ import java.util.Collections;
 
 @Service
 public class UserServiceImpl implements UserService {
-    private  UserRepository userRepository;
-    private  RoleRepository roleRepository;
-    private PasswordEncoder passwordEncoder;
+    private final UserRepository userRepository;
+    private final RoleRepository roleRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Autowired
     public UserServiceImpl(UserRepository userRepository, RoleRepository roleRepository, PasswordEncoder passwordEncoder) {
@@ -22,13 +22,13 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserEntity registerUser(RegistrationDto registrationDto) {
-        UserEntity user = new UserEntity();
-        user.setUsername(registrationDto.getUsername());
-        user.setEmail(registrationDto.getEmail());
-        user.setPassword(passwordEncoder.encode(registrationDto.getPassword()));
-        Role role  = roleRepository.findByName("USER");
-        user.setRoles(Collections.singletonList(role));
+    public UserEntity registerUser(RegistrationDto dto) {
+        UserEntity user = new UserEntity(dto.getUsername(),
+                passwordEncoder.encode(dto.getPassword()),
+                dto.getEmail());
+
+        Role patientRole = roleRepository.findByName("ROLE_PATIENT");
+        user.setRoles(Collections.singletonList(patientRole));
         return userRepository.save(user);
     }
 
