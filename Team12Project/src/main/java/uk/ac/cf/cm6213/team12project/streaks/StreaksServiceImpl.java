@@ -17,6 +17,7 @@ public class StreaksServiceImpl implements StreaksService {
             return 0;
         }
 
+        // Copy + sort by date (oldest → newest)
         List<task> sortedTasks = new ArrayList<>(tasks);
         sortedTasks.sort(Comparator.comparing(task::getTaskDate));
 
@@ -25,16 +26,30 @@ public class StreaksServiceImpl implements StreaksService {
         for (task task : sortedTasks) {
             LocalDate date = task.getTaskDate();
 
+            // Ignore future days completely (grey tiles)
             if (date.isAfter(today)) {
                 break;
             }
 
-            boolean isCompleted = task.isCompleted();
+            boolean completed = task.isCompleted();
 
-            if (isCompleted) {
-                streak++;
+            if (date.isBefore(today)) {
+                // PAST DAY:
+                //  - green  => extend streak
+                //  - red/pending => break streak
+                if (completed) {
+                    streak++;
+                } else {
+                    streak = 0;
+                }
             } else {
-                streak = 0;       
+                // TODAY:
+                //  - if completed (green) it should extend streak
+                //  - if NOT completed (blue tile) it should NOT break the streak yet
+                if (completed) {
+                    streak++;
+                }
+                // else: leave streak as it is
             }
         }
 
