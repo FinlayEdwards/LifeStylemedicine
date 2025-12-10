@@ -20,20 +20,20 @@
                 <div class="profile-main-title">
                     <h1>Personal Risk Profile</h1>
 
-                    <p><strong>Name</strong>
-                        <span th:text="${profile.name}"></span>
-                    </p>
-
-                    <p><strong>Address</strong>
-                        <span th:text="${profile.address}"></span>
+                    <p><strong>Username</strong>
+                        <span th:text="${currentUser.username}">Username</span>
                     </p>
 
                     <p><strong>Email</strong>
-                        <span th:text="${profile.email}"></span>
+                        <span th:text="${currentUser.email}">Email</span>
+                    </p>
+
+                    <p><strong>Address</strong>
+                        123 coronation street
                     </p>
 
                     <p><strong>Telephone Number</strong>
-                        <span th:text="${profile.phone}"></span>
+                        12345 667890
                     </p>
 
                 </div>

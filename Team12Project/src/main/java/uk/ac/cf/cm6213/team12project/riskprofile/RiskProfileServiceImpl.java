@@ -73,10 +73,6 @@ public class RiskProfileServiceImpl implements RiskProfileService {
 
         //name, address, email, phone still hardcoded for now
         return new RiskProfile(
-                "Spencer Snowden",
-                "123 Coronation Street",
-                "theodorebagwell@gmail.com",
-                "07123 456789",
                 fruitVegServings,
                 processedFoodsFreq,
                 exerciseFrequency,
@@ -91,7 +87,6 @@ public class RiskProfileServiceImpl implements RiskProfileService {
                 feelLonely,
                 lifestyleConfidence,
                 todaysTask
-
         );
     }
 

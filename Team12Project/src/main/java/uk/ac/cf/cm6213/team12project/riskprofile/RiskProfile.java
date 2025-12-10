@@ -2,11 +2,6 @@ package uk.ac.cf.cm6213.team12project.riskprofile;
 
 public class RiskProfile {
 
-    private String name;
-    private String address;
-    private String email;
-    private String phone;
-
     private String fruitVegServings;
     private String processedFoodsFrequency;
     private String exerciseFrequency;
@@ -23,28 +18,21 @@ public class RiskProfile {
 
     private String todaysTask;
 
-    public RiskProfile(String name,
-                       String address,
-                       String email,
-                       String phone,
-                       String fruitVegServings,
-                       String processedFoodsFrequency,
-                       String exerciseFrequency,
-                       String limitedInExercise,
-                       String sleepHours,
-                       String restedOnWaking,
-                       String stressFrequency,
-                       String relaxationPracticed,
-                       String smokingStatus,
-                       String alcoholUnitsPerWeek,
-                       String feelSupported,
-                       String feelLonely,
-                       String lifestyleConfidence,
-                       String todaysTask) {
-        this.name = name;
-        this.address = address;
-        this.email = email;
-        this.phone = phone;
+    public RiskProfile(
+            String fruitVegServings,
+            String processedFoodsFrequency,
+            String exerciseFrequency,
+            String limitedInExercise,
+            String sleepHours,
+            String restedOnWaking,
+            String stressFrequency,
+            String relaxationPracticed,
+            String smokingStatus,
+            String alcoholUnitsPerWeek,
+            String feelSupported,
+            String feelLonely,
+            String lifestyleConfidence,
+            String todaysTask) {
 
         this.fruitVegServings = fruitVegServings;
         this.processedFoodsFrequency = processedFoodsFrequency;
@@ -62,21 +50,6 @@ public class RiskProfile {
         this.todaysTask = todaysTask;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public String getAddress() {
-        return address;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
 
     public String getFruitVegServings() {
         return fruitVegServings;
