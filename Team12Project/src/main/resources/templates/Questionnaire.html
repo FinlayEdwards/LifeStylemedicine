@@ -137,61 +137,89 @@
 
     let isSubmitting = false;
 
-    function validateCurrentQuestions() {
-        const question = questions[current];
-        const inputs = question.querySelectorAll("input");
+    function clearError(questionEl) {
+        const existing = questionEl.querySelector(".error");
+        if (existing) existing.remove();
+    }
 
-        let valid = true;
+    function showError(questionEl, message) {
+        clearError(questionEl);
+        const err = document.createElement("div");
+        err.className = "error";
+        err.textContent = message;
+        questionEl.appendChild(err);
+    }
 
-        inputs.forEach(input => {
-            if (input.type !== "radio" && input.value.trim() === "") {
-                alert("Fill out this field before continuing.");
-                input.focus();
-                valid = false;
-                return;
-            }
+    // returns true if inputs in current question are valid (not empty)
+    function validateCurrentQuestion() {
+        const q = questions[current];
+        clearError(q);
 
-            if (input.type === "number") {
-                const min = input.min ? parseInt(input.min) : null;
-                const max = input.max ? parseInt(input.max) : null;
-                const val = parseFloat(input.value);
+        // collect inputs and radios inside this question
+        const inputs = q.querySelectorAll("input, textarea, select");
 
-                if ((min !== null && val < min) || (max !== null && val > max)) {
-                    alert(`Enter a number between ${min} and ${max}.`);
-                    input.focus();
-                    valid = false;
-                    return;
-                }
-            }
-        });
+        if (inputs.length === 0) {
+            // nothing to validate here
+            return true;
+        }
 
-        const radios = question.querySelectorAll("input[type='radio']");
-        if (radios.length > 0) {
-            let checked = false;
-            radios.forEach(r => {
-                if (r.checked) checked = true;
-            });
-
-            if (!checked) {
-                alert("Select an option before continuing.");
-                valid = false;
+        // For radio groups we need to check by name: if any radio in this question is checked -> ok
+        // We'll group radios by name and treat others individually.
+        const radiosByName = {};
+        for (const inp of inputs) {
+            if (inp.type === "radio") {
+                radiosByName[inp.name] = radiosByName[inp.name] || [];
+                radiosByName[inp.name].push(inp);
             }
         }
 
-        return valid;
+        // validate radios
+        for (const name in radiosByName) {
+            const group = radiosByName[name];
+            const checked = group.some(r => r.checked);
+            if (!checked) {
+                showError(q, "Please choose an option before continuing.");
+                return false;
+            }
+        }
 
+        // validate non-radio inputs
+        for (const inp of inputs) {
+            if (inp.type === "radio") continue; // already handled
+            // skip buttons
+            if (inp.type === "button" || inp.type === "submit") continue;
+
+            // Use value presence as validation (trim for text-like inputs)
+            const val = inp.value;
+            if (typeof val === "string") {
+                if (val.trim() === "") {
+                    showError(q, "Please fill out this field before continuing.");
+                    return false;
+                }
+            } else {
+                // for non-string (unlikely), do a simple empty check
+                if (!val && val !== 0) {
+                    showError(q, "Please fill out this field before continuing.");
+                    return false;
+                }
+            }
+        }
+
+        // all checks passed
+        return true;
     }
 
     function nextQuestion() {
-        if (!validateCurrentQuestions()) {
-            return;
+        // validate current question first
+        if (!validateCurrentQuestion()) {
+            return; // stop here if validation fails
         }
+
         questions[current].classList.remove("active");
         current++;
 
         if (current < questions.length) {
             questions[current].classList.add("active");
-
         }
         updateProgress();
     }
@@ -213,33 +241,56 @@
 
     updateProgress();
 
-    function showLoading() {
-        if (loadingOverlay) {
-            loadingOverlay.classList.remove("hidden");
-        }
+    function showLoading(){
+        if (loadingOverlay) loadingOverlay.classList.remove("hidden")
+
         form.querySelectorAll("input, button").forEach(el => {
             el.disabled = true;
         });
     }
 
     function hideLoading() {
-        if (loadingOverlay) {
-            loadingOverlay.classList.add("hidden");
-        }
+        if (loadingOverlay) loadingOverlay.classList.add("hidden");
         form.querySelectorAll("input, button").forEach(el => {
             el.disabled = false;
         });
     }
 
+    // final validation of all questions before submit
+    function validateAllQuestions() {
+        // iterate through every question and check its inputs
+        for (let i = 0; i < questions.length; i++) {
+            const q = questions[i];
+            // temporarily set current so validateCurrentQuestion uses the right question
+            const prevCurrent = current;
+            current = i;
+            if (!validateCurrentQuestion()) {
+                // switch visible question to the offending one so the user can fix it
+                questions[prevCurrent].classList.remove("active");
+                q.classList.add("active");
+                updateProgress();
+                current = i;
+                return false;
+            }
+            // clear any errors for this question so they don't persist
+            clearError(q);
+            current = prevCurrent;
+        }
+        return true;
+    }
+
     form.addEventListener("submit", async function (event) {
         event.preventDefault();
-        if (!validateCurrentQuestions()) {
-            return;
-        }
 
         if(isSubmitting){
             return;
         }
+
+        // final check: ensure every question has been filled
+        if (!validateAllQuestions()) {
+            return;
+        }
+
         isSubmitting = true;
 
         const formData = new FormData(event.target);
@@ -248,6 +299,7 @@
         for (let [questionId, response] of formData.entries()) {
             answers.push({questionId: parseInt(questionId, 10), response: response});
         }
+
         showLoading();
 
         try {
