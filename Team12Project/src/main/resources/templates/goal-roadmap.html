@@ -18,14 +18,28 @@
             <h1>Goal Roadmap</h1>
             <p class="daily-goal">Track your goal for each day.</p>
 
-            <div class="test-controls">
-                <button id="prevDayBtn" class="btn small-btn">Previous Day</button>
-                <button id="nextDayBtn" class="btn small-btn">Next Day</button>
+            <div class="controls-row">
+
+                <!--Streaks Banner-->
+                <div class="streak-banner">
+                    <span class="streak-icon">🔥</span>
+                    <span class="streak-text" th:text="${currentStreak} + ' Day Streak'">0 Day Streak</span>
+                </div>
+
+                <div class="test-controls">
+                    <button id="prevDayBtn" class="btn small-btn">Previous Day</button>
+                    <button id="nextDayBtn" class="btn small-btn">Next Day</button>
+                </div>
+
             </div>
+   
         </header>
 
 
         <section class="roadmap-section">
+
+
+
             <div class="roadmap-grid">
 
                 <div class="roadmap-row roadmap-header-row">

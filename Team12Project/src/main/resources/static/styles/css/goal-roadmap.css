@@ -278,3 +278,53 @@
         min-height: 130px;
     }
 }
+
+/*streaks*/
+
+/* Streak pill is positioned to the left, like the Figma */
+.streak-banner {
+    position: absolute;
+    top: 50%;
+    left: 15%;               /* tweak this % to match your mockup */
+    transform: translate(-50%, -50%);
+
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 8px 18px;
+    background: #ffffff;
+    border-radius: 9999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    font-size: 18px;
+    font-weight: 600;
+    color: #1d3557;
+}
+
+.streak-icon {
+    font-size: 28px;
+    line-height: 1;
+}
+
+.streak-text {
+    line-height: 1.2;
+}
+
+header {
+    text-align: center;
+}
+
+/* Container for streak pill + buttons */
+.controls-row {
+    position: relative;
+    text-align: center;      /* centre the buttons block */
+    margin-top: 24px;
+    margin-bottom: 32px;
+}
+
+/* Buttons stay centred under the subtitle */
+.test-controls {
+    display: inline-flex;
+    gap: 12px;
+}
+
