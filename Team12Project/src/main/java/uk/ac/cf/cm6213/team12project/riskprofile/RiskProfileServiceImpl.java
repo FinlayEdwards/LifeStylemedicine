@@ -36,11 +36,21 @@ public class RiskProfileServiceImpl implements RiskProfileService {
     @Override
     public RiskProfile getProfile() {
 
-        Authentication auth =  SecurityContextHolder.getContext().getAuthentication();
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         String username = auth.getName();
         UserEntity user = userService.findByUsername(username);
 
-        List<Answer> answers = answerRepository.findByUserIdOrderByQuestionIdAsc(user.getId());
+        return buildProfileForUser(user.getId());
+    }
+
+    @Override
+    public RiskProfile getProfileForUser(Long userId) {
+      return buildProfileForUser(userId);
+    }
+
+    private RiskProfile buildProfileForUser(Long userId) {
+
+        List<Answer> answers = answerRepository.findByUserIdOrderByQuestionIdAsc(userId);
 
         String gender      = getLatestResponseForQuestion(answers, 1L);
         String age    = getLatestResponseForQuestion(answers, 2L);
@@ -60,7 +70,7 @@ public class RiskProfileServiceImpl implements RiskProfileService {
 
         LocalDate today = taskService.getCurrentSimulatedDate();
 
-        List<task> tasks = taskService.getTasksForUser(user.getId());
+        List<task> tasks = taskService.getTasksForUser(userId);
 
         String todaysTask = tasks.stream()
                 .filter(t -> t.getTaskDate().equals(today))

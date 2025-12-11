@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <body>
 
 <div th:fragment="navbar(activePage)">
@@ -11,15 +12,17 @@
         <span></span>
     </button>
 
+    <link th:href="@{/styles/css/lifestyleWeb.css}" rel="stylesheet">
     <link th:href="@{/styles/css/navbar.css}" rel="stylesheet">
+
 
     <nav class="navbar" id="sidebar">
         <ul class="nav-left">
-            <li th:classappend="${activePage} == 'profile' ? ' active'"><a th:href="@{/profile}">Profile</a></li>
-            <li th:classappend="${activePage} == 'information' ? ' active'"><a th:href="@{/infoSearch}">Information</a></li>
-            <li th:classappend="${activePage} == 'goal-roadmap' ? ' active'"><a th:href="@{/}">Goal Roadmap</a></li>
-            <li th:classappend="${activePage} == 'appointments' ? ' active'"><a th:href="@{/appointments}">Appointments</a></li>
-            <li th:classappend="${activePage} == 'patient-profiles' ? ' active'"><a th:href="@{/patient-profiles}">Patient Profiles</a></li>
+            <li sec:authorize="hasRole('ROLE_PATIENT')" th:classappend="${activePage} == 'profile' ? ' active'"><a th:href="@{/profile}">Profile</a></li>
+            <li sec:authorize="hasRole('ROLE_PATIENT')" th:classappend="${activePage} == 'information' ? ' active'"><a th:href="@{/infoSearch}">Information</a></li>
+            <li sec:authorize="hasRole('ROLE_PATIENT')" th:classappend="${activePage} == 'goal-roadmap' ? ' active'"><a th:href="@{/}">Goal Roadmap</a></li>
+            <li sec:authorize="hasRole('ROLE_CLINICIAN')" th:classappend="${activePage} == 'appointments' ? ' active'"><a th:href="@{/appointments}">Appointments</a></li>
+            <li sec:authorize="hasRole('ROLE_CLINICIAN')" th:classappend="${activePage} == 'patient-profiles' ? ' active'"><a th:href="@{/clinician/users}">Patient Profiles</a></li>
         </ul>
         <ul class="nav-right">
             <li><a th:href="@{/logout}">Logout</a></li>
