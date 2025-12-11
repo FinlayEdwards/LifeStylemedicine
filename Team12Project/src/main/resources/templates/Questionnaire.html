@@ -20,6 +20,7 @@
     <div id="progressContainer">
         <div id="progressBar"></div>
     </div>
+
     <div id="progressText"></div>
     <form id="questionnaireForm" action="answers" method="post">
         <div class="question active">
@@ -32,7 +33,7 @@
 
         <div class="question">
             <label for="age">What is your age?</label>
-            <input type="text" id="age" name="2" required>
+            <input type="number" id="age" name="2" required>
             <div class="question-buttons">
                 <button type="button" onclick="nextQuestion()">Next</button>
                 <button type="button" class="prev" onclick="prevQuestion()">Previous</button>
@@ -41,7 +42,7 @@
 
         <div class="question">
             <label for="bmi">BMI:</label>
-            <input type="text" id="bmi" name="3" required>
+            <input type="number" id="bmi" name="3" step="0.1" required>
             <div class="question-buttons">
                 <button type="button" onclick="nextQuestion()">Next</button>
                 <button type="button" class="prev" onclick="prevQuestion()">Previous</button>
@@ -166,42 +167,118 @@
 </div>
 
 <script>
-        let current = 0;
-        const questions = document.querySelectorAll(".question");
-        const progressBar = document.getElementById("progressBar");
-        const progressText = document.getElementById("progressText");
-        const form = document.getElementById("questionnaireForm");
-        const loadingOverlay = document.getElementById("loading-Overlay");
+    let current = 0;
+    const questions = document.querySelectorAll(".question");
+    const progressBar = document.getElementById("progressBar");
+    const progressText = document.getElementById("progressText");
+    const form = document.getElementById("questionnaireForm");
+    const loadingOverlay = document.getElementById("loading-Overlay");
 
-        let isSubmitting = false;
+    let isSubmitting = false;
 
-        function nextQuestion() {
-            questions[current].classList.remove("active");
-            current++;
+    function clearError(questionEl) {
+        const existing = questionEl.querySelector(".error");
+        if (existing) existing.remove();
+    }
+
+    function showError(questionEl, message) {
+        clearError(questionEl);
+        const err = document.createElement("div");
+        err.className = "error";
+        err.textContent = message;
+        questionEl.appendChild(err);
+    }
+
+    // returns true if inputs in current question are valid (not empty)
+    function validateCurrentQuestion() {
+        const q = questions[current];
+        clearError(q);
+
+        // collect inputs and radios inside this question
+        const inputs = q.querySelectorAll("input, textarea, select");
+
+        if (inputs.length === 0) {
+            // nothing to validate here
+            return true;
+        }
+
+        // For radio groups we need to check by name: if any radio in this question is checked -> ok
+        // We'll group radios by name and treat others individually.
+        const radiosByName = {};
+        for (const inp of inputs) {
+            if (inp.type === "radio") {
+                radiosByName[inp.name] = radiosByName[inp.name] || [];
+                radiosByName[inp.name].push(inp);
+            }
+        }
+
+        // validate radios
+        for (const name in radiosByName) {
+            const group = radiosByName[name];
+            const checked = group.some(r => r.checked);
+            if (!checked) {
+                showError(q, "Please choose an option before continuing.");
+                return false;
+            }
+        }
+
+        // validate non-radio inputs
+        for (const inp of inputs) {
+            if (inp.type === "radio") continue; // already handled
+            // skip buttons
+            if (inp.type === "button" || inp.type === "submit") continue;
+
+            // Use value presence as validation (trim for text-like inputs)
+            const val = inp.value;
+            if (typeof val === "string") {
+                if (val.trim() === "") {
+                    showError(q, "Please fill out this field before continuing.");
+                    return false;
+                }
+            } else {
+                // for non-string (unlikely), do a simple empty check
+                if (!val && val !== 0) {
+                    showError(q, "Please fill out this field before continuing.");
+                    return false;
+                }
+            }
+        }
+
+        // all checks passed
+        return true;
+    }
+
+    function nextQuestion() {
+        // validate current question first
+        if (!validateCurrentQuestion()) {
+            return; // stop here if validation fails
+        }
+
+        questions[current].classList.remove("active");
+        current++;
 
         if (current < questions.length) {
             questions[current].classList.add("active");
-
-            }
+        }
         updateProgress();
-        }
+    }
 
-        function prevQuestion() {
-            if (current > 0) {
-                questions[current].classList.remove("active");
-                current--;
-                questions[current].classList.add("active");
-                updateProgress();
-            }
+    function prevQuestion() {
+        if (current > 0) {
+            questions[current].classList.remove("active");
+            current--;
+            questions[current].classList.add("active");
+            updateProgress();
         }
+    }
 
-        function updateProgress() {
-            const progress = ((current + 1) / questions.length) * 100;
-            progressBar.style.width = progress + "%";
-            progressText.textContent = `Question ${current + 1} of ${questions.length}`;
-        }
+    function updateProgress() {
+        const progress = ((current + 1) / questions.length) * 100;
+        progressBar.style.width = progress + "%";
+        progressText.textContent = `Question ${current + 1} of ${questions.length}`;
+    }
 
-        updateProgress();
+    updateProgress();
 
         function showLoading(){
             loadingOverlay.classList.remove("hidden")
@@ -218,43 +295,73 @@
             });
         }
 
-        form.addEventListener("submit", async function (event) {
-            event.preventDefault();
 
-            if(isSubmitting){
-                return;
+    // final validation of all questions before submit
+    function validateAllQuestions() {
+        // iterate through every question and check its inputs
+        for (let i = 0; i < questions.length; i++) {
+            const q = questions[i];
+            // temporarily set current so validateCurrentQuestion uses the right question
+            const prevCurrent = current;
+            current = i;
+            if (!validateCurrentQuestion()) {
+                // switch visible question to the offending one so the user can fix it
+                questions[prevCurrent].classList.remove("active");
+                q.classList.add("active");
+                updateProgress();
+                current = i;
+                return false;
             }
-            isSubmitting = true;
+            // clear any errors for this question so they don't persist
+            clearError(q);
+            current = prevCurrent;
+        }
+        return true;
+    }
 
-            const formData = new FormData(event.target);
-            const answers = [];
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
 
-            for (let [questionId, response] of formData.entries()) {
-                answers.push({questionId: parseInt(questionId, 10), response: response});
+        if(isSubmitting){
+            return;
+        }
+
+        // final check: ensure every question has been filled
+        if (!validateAllQuestions()) {
+            return;
+        }
+
+        isSubmitting = true;
+
+        const formData = new FormData(event.target);
+        const answers = [];
+
+        for (let [questionId, response] of formData.entries()) {
+            answers.push({questionId: parseInt(questionId, 10), response: response});
+        }
+
+        showLoading();
+
+        try {
+            const res = await fetch("/register/questionnaire", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(answers)
+            });
+
+            if (!res.ok) {
+                const text = await res.text();
+                throw new Error("Server error: " + res.status + " - " + text);
             }
 
-            showLoading();
-
-            try {
-                const res = await fetch("/register/questionnaire", {
-                    method: "POST",
-                    headers: {"Content-Type": "application/json"},
-                    body: JSON.stringify(answers)
-                });
-
-                if (!res.ok) {
-                    const text = await res.text();
-                    throw new Error("Server error: " + res.status + " - " + text);
-                }
-
-                window.location.href = "/login?success";
-            } catch (err) {
-                console.error(err);
-                alert("Failed to submit answers: " + err.message);
-                hideLoading();
-                isSubmitting = false;
-            }
-        });
+            window.location.href = "/login?success";
+        } catch (err) {
+            console.error(err);
+            alert("Failed to submit answers: " + err.message);
+            hideLoading();
+            isSubmitting = false;
+        }
+    });
 </script>
 </body>
 </html>
