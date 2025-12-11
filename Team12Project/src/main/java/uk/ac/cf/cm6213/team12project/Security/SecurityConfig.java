@@ -43,7 +43,7 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/login", "/register", "/styles/css/**", "/styles/js/**").permitAll()
+                        .requestMatchers("/login", "/register", "/styles/css/**", "/styles/js/**", "/register/questionnaire").permitAll()
                         .requestMatchers("/profile", "/", "/information").hasRole("PATIENT")
                         .requestMatchers("/clinician/**", "/appointments/**").hasRole("CLINICIAN")
                         .anyRequest().authenticated()

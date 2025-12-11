@@ -1,4 +1,3 @@
-/* Wrapper for the page header */
 .app-page-header {
     margin-bottom: 2rem;
     border-bottom: 2px solid #e9ecef;
@@ -7,12 +6,10 @@
 
 .app-page-title { margin: 0; }
 
-/* Specific tweaks for appointment table */
 .app-list-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-/* Make the form inputs a bit more compact on this page */
 form div { margin-bottom: 15px; }

@@ -7,21 +7,16 @@
     <link th:href="@{/styles/css/goal-roadmap.css}" rel="stylesheet">
 </head>
 
-<body th:attr="data-user-id=${userId}">
+<body class="goal-roadmap-page" th:attr="data-user-id=${userId}">
 <div th:replace="fragments/navbar :: navbar('goal-roadmap')"></div>
 <div class="main-content">
 
 
     <div class="container">
 
-        <header>
+        <header class="goal-header">
             <h1>Goal Roadmap</h1>
             <p class="daily-goal">Track your goal for each day.</p>
-
-    <!--        <div class="profile-wrapper">-->
-    <!--            <a href="/home-page" class="btn profile-btn">Home</a>-->
-    <!--            <a href="/profile" class="btn goal-btn">Profile Page</a>-->
-    <!--        </div>-->
 
             <div class="test-controls">
                 <button id="prevDayBtn" class="btn small-btn">Previous Day</button>
@@ -83,9 +78,11 @@
     <div id="reflectionModal" class="modal">
         <div class="modal-content animate">
 
-            <span id="closeReflectionModal" class="close">&times;</span>
+            <div class="modal-header">
+                <h3 id="modalTitle">Goal</h3>
+                <button id="closeReflectionModal" class="close-btn" aria-label="Close">&times;</button>
+            </div>
 
-            <h3 id="modalTitle" >Goal</h3>
             <p id="modalGoalDesc">Desc</p>
 
             <div class="reflection-section">
@@ -94,14 +91,19 @@
                     Mark as complete
                 </label>
 
-                <textarea id="reflectionText" rows="4" placeholder="Write reflection..." class="hidden"></textarea>
+                <textarea id="reflectionText" rows="4"
+                          placeholder="Write reflection..."
+                          class="hidden"></textarea>
             </div>
 
-            <button id="saveReflectionBtn" class="btn save-btn hidden">Save Reflection</button>
-            <button id="editReflectionBtn" class="btn save-btn hidden">Edit Reflection</button>
+            <div class="modal-actions">
+                <button id="saveReflectionBtn" class="btn save-btn hidden">Save Reflection</button>
+                <button id="editReflectionBtn" class="btn save-btn hidden">Edit Reflection</button>
+            </div>
 
         </div>
     </div>
+
 
 
     <script th:src="@{/styles/js/goal-roadmap.js}"></script>
