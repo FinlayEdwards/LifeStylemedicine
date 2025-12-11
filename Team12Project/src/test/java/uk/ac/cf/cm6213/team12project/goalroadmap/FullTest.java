@@ -10,7 +10,7 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import uk.ac.cf.cm6213.team12project.LoginAndRegistration.UserEntity;
 import uk.ac.cf.cm6213.team12project.LoginAndRegistration.UserService;
-import uk.ac.cf.cm6213.team12project.taskGeneration.taskGenService;
+import uk.ac.cf.cm6213.team12project.AiImplementation.taskGeneration.taskGenService;
 
 import java.time.LocalDate;
 import java.util.Collections;

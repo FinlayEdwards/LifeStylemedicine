@@ -12,7 +12,7 @@ import uk.ac.cf.cm6213.team12project.LoginAndRegistration.UserEntity;
 import uk.ac.cf.cm6213.team12project.LoginAndRegistration.UserService;
 import uk.ac.cf.cm6213.team12project.goalroadmap.service.ReflectionInst;
 import uk.ac.cf.cm6213.team12project.goalroadmap.service.ReflectionService;
-import uk.ac.cf.cm6213.team12project.taskGeneration.taskGenService;
+import uk.ac.cf.cm6213.team12project.AiImplementation.taskGeneration.taskGenService;
 
 import java.time.LocalDate;
 import java.util.Collections;
