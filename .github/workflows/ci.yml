@@ -13,5 +13,5 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
-      - run: chmod +x gradlew
-      - run: ./gradlew check
+      - run: chmod +x Team12Project/gradlew
+      - run: Team12Project/gradlew check
