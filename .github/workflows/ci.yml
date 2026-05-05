@@ -7,11 +7,14 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Team12Project
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
-          java-version: '21'
+          java-version: '17'
           distribution: 'temurin'
-      - run: chmod +x Team12Project/gradlew
-      - run: Team12Project/gradlew check
+      - run: chmod +x gradlew
+      - run: ./gradlew check
