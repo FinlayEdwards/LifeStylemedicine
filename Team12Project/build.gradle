@@ -1,8 +1,10 @@
 plugins {
     id 'java'
+    id 'checkstyle'
     id 'org.springframework.boot' version '3.5.7'
     id 'io.spring.dependency-management' version '1.1.7'
 }
+
 ext {
     springAiVersion = "1.1.0"
 }
@@ -27,6 +29,11 @@ repositories {
     mavenCentral()
 }
 
+checkstyle {
+    toolVersion = '10.17.0'
+    ignoreFailures = true
+    showViolations = true
+}
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
@@ -49,8 +56,9 @@ dependencies {
     runtimeOnly 'org.mariadb.jdbc:mariadb-java-client'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     implementation('org.mariadb.jdbc:mariadb-java-client')
-    runtimeOnly 'org.mariadb.jdbc:mariadb-java-client'
+    testImplementation 'com.h2database:h2'
 }
+
 dependencyManagement {
     imports {
         mavenBom "org.springframework.ai:spring-ai-bom:$springAiVersion"
@@ -59,4 +67,11 @@ dependencyManagement {
 
 tasks.named('test') {
     useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed", "standardOut", "standardError"
+        showExceptions      = true
+        showCauses          = true
+        showStackTraces     = true
+        showStandardStreams = true
+    }
 }
